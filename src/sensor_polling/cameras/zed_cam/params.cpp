@@ -62,7 +62,7 @@ sl::PositionalTrackingParameters get_positional_tracking_params() {
         sl::Translation(0, 0, 0)
     );
     tracking_params.enable_area_memory = true;
-    tracking_params.enable_pose_smoothing = false;   // change if drift is bad
+    tracking_params.enable_pose_smoothing = true;   // over long distances i imagine drift getting pretty bad
     tracking_params.set_floor_as_origin = false;    // floor is changing
     tracking_params.area_file_path = sl::String();
     tracking_params.enable_imu_fusion = true;
@@ -88,11 +88,22 @@ sl::ObjectDetectionParameters get_object_detection_params() {
     obj_det_params.detection_model = sl::OBJECT_DETECTION_MODEL::CUSTOM_YOLOLIKE_BOX_OBJECTS;
     obj_det_params.allow_reduced_precision_inference = false;
     obj_det_params.instance_module_id = 0;
-    obj_det_params.custom_model_path = sl::String((rcpputils::fs::current_path() / "rover-config" / "zed_cam_custom_model.onnx").string().c_str());
-    obj_det_params.custom_onnx_dynamic_input_shape = sl::Resolution
+    obj_det_params.custom_model_path = sl::String((rcpputils::fs::current_path() / "rover-config" / "hammer_model.onnx").string().c_str());
+    obj_det_params.custom_onnx_dynamic_input_shape = sl::Resolution(640, 640);
     return obj_det_params;
 }
 
-// Obj det runtime params
+sl::CustomObjectDetectionRuntimeParameters get_custom_object_detection_runtime_params() {
+    sl::CustomObjectDetectionProperties obj_det_properties;
+    obj_det_properties.enabled = true;
+    obj_det_properties.detection_confidence_threshold = 44.f;   // Calculated to maximize F1 score on the the hammer model
+    obj_det_properties.is_grounded = true;
+    obj_det_properties.is_static = true;
+    obj_det_properties.tracking_timeout = 0.2f;
+    // do more stuff
+    sl::CustomObjectDetectionRuntimeParameters obj_det_runtime_params;
+
+    return obj_det_runtime_params;
+}
 // body tracking
 // sensors

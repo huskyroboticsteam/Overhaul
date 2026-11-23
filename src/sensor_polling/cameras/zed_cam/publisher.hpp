@@ -24,6 +24,7 @@ private:
 std::map<sl::VIDEO_SETTINGS, int> get_video_settings();
 sl::RuntimeParameters get_runtime_params();
 sl::ObjectDetectionParameters get_object_detection_params();
+sl::CustomObjectDetectionRuntimeParameters get_custom_object_detection_runtime_params();
 sl::PositionalTrackingParameters get_positional_tracking_params();
 sl::InitParameters get_camera_init_params();
 std::string interpret_error_code(sl::ERROR_CODE err);
