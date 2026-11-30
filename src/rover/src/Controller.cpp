@@ -2,8 +2,8 @@
 
 Controller::Controller() : Node("controller") {
   // Move to some sort of constants file
-  const std::array<std::string, 4> joints[] = {"armBase", "shoulder", "elbow", "forearm"};
-  std::for_each(joints->begin(), joints->end(),
+  static const std::array<std::string, 4> joints = {"armBase", "shoulder", "elbow", "forearm"};
+  std::for_each(joints.begin(), joints.end(),
     [&](auto joint){ createPowerSubscriber(joint); }
   );
 
@@ -13,10 +13,6 @@ Controller::Controller() : Node("controller") {
       createMotorPowerPublisher(pair.second);
     }
   );
-
-  // for (const auto &elem : this->motor_pub_map_) {
-  //   RCLCPP_INFO(this->get_logger(), "%s", elem.first.data());
-  // }
 }
 
 void Controller::createPowerSubscriber(std::string joint) {
@@ -31,25 +27,20 @@ void Controller::createPowerSubscriber(std::string joint) {
 }
 
 void Controller::createMotorPowerPublisher(std::string motor) {
-  // RCLCPP_INFO(this->get_logger(), "%s", motor.c_str());
-  auto result = this->motor_pub_map_.try_emplace(frozen::string(motor),
-    this->create_publisher<std_msgs::msg::Float32>(
-      "/board/" + motor + "/power", rclcpp::QoS(rclcpp::KeepAll())
-    )
-  );
-
-  if (!result.second) {
-    RCLCPP_WARN(this->get_logger(), "Could not create publisher for motor %s!", motor.c_str());
+  if (this->motor_pub_map_.find(motor) == this->motor_pub_map_.end()) {
+    this->motor_pub_map_.emplace(motor,
+      this->create_publisher<std_msgs::msg::Float32>(
+        "/board/" + motor + "/power", rclcpp::QoS(rclcpp::KeepAll())
+      )
+    );
   }
 }
 
 void Controller::handlePowerUpdate(const std_msgs::msg::Float32::SharedPtr msg, std::string joint) const {
-  // RCLCPP_INFO(this->get_logger(), "%s @ %f", joint.c_str(), msg->data);
   if (auto it = jointMotorMap.find(joint); it != jointMotorMap.end()) {
     std::string motor = it->second;
-    RCLCPP_INFO(this->get_logger(), "motor %s", motor.c_str());
 
-    auto pub_it = this->motor_pub_map_.find(frozen::string(motor));
+    auto pub_it = this->motor_pub_map_.find(motor);
     if (pub_it != this->motor_pub_map_.end()) {
       auto pub = std::dynamic_pointer_cast<rclcpp::Publisher<std_msgs::msg::Float32>>(pub_it->second);
       pub->publish(*msg);

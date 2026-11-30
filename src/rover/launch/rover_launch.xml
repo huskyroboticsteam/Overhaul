@@ -5,6 +5,22 @@
     </node>
     <node pkg="rover" exec="Controller" />
 
+    <node pkg="can" exec="CANBoard" name="armBase">
+        <param name="ID" value="armBase" />
+    </node>
+    <node pkg="can" exec="CANBoard" name="shoulder">
+        <param name="ID" value="shoulder" />
+    </node>
+    <node pkg="can" exec="CANBoard" name="elbow">
+        <param name="ID" value="elbow" />
+    </node>
+    <node pkg="can" exec="CANBoard" name="forearm">
+        <param name="ID" value="forearm" />
+    </node>
+    <node pkg="can" exec="CANBoard" name="hand">
+        <param name="ID" value="hand" />
+    </node>
+
     <!-- <node pkg="rover" exec="Drive" name="drive"> -->
 
     <!-- <node pkg="can" exec="CANReceiver" name="can_rx">

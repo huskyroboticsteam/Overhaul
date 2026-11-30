@@ -15,6 +15,20 @@ extern "C" {
  */
 namespace can {
 
+static const CANDevice_t JETSON_DEVICE = {0, 0, 0, CAN_UUID_JETSON};
+
+static const std::unordered_map<std::string, CANDevice_t> boardDeviceMap = {
+  {"armBase", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_BASE}},
+  {"shoulder", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_SHOULDER}},
+  {"elbow", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_ELBOW}},
+  {"forearm", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_FOREARM}},
+  {"hand", CANDevice_t{0, 1, 0, CAN_UUID_HAND}},
+};
+
+static const std::unordered_map<CANDeviceUUID_t, float> deviceVelocityMap = {
+  {CAN_UUID_BLDC_BASE, 10.0f}
+};
+
 /**
  * @brief Creates the CAN Socket
  *
@@ -32,6 +46,6 @@ CANDevice_t ros2can_device(can::msg::CANDevice device);
 can::msg::CANPacket can2ros_packet(CANPacket_t packet);
 CANPacket_t ros2can_packet(can::msg::CANPacket packet);
 
-can::msg::CANPacket createMotorVelocityPacket(can::msg::CANDevice device, float vel);
+can::msg::CANPacket createMotorVelocityPacket(CANDevice_t device, float vel);
 
 }  // namespace can

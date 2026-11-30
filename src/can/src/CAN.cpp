@@ -98,10 +98,8 @@ CANPacket_t ros2can_packet(can::msg::CANPacket packet) {
                         packet.contents[4], packet.contents[5] } };
 }
 
-can::msg::CANPacket createMotorVelocityPacket(can::msg::CANDevice device, double vel) {
-  CANDevice_t jetson = CANDevice_t{ 0, 0, 0, 0x1 };
-
-  CANPacket_t packet = CANMotorPacket_BLDC_SetInputVelocity(jetson, ros2can_device(device), vel, 0.0f);
+can::msg::CANPacket createMotorVelocityPacket(CANDevice_t device, float vel) {
+  CANPacket_t packet = CANMotorPacket_BLDC_SetInputVelocity(can::JETSON_DEVICE, device, vel, 0.0f);
 
   return can2ros_packet(packet);
 }

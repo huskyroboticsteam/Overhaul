@@ -10,12 +10,13 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rcl_interfaces REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
+find_package(std_msgs REQUIRED)
 
 include(FetchContent)
 FetchContent_Declare(
   CAN26
   GIT_REPOSITORY https://github.com/huskyroboticsteam/CAN26.git
-  GIT_TAG 0aee8a7b4de9c09b57fc47f48bf4d0837d12f340
+  GIT_TAG 171adecf4a4750a06daf8e36043e3752e5aeb997
 )
 FetchContent_MakeAvailable(CAN26)
 add_library(CAN26 STATIC ${can26_SOURCE_DIR}/CANPacket.c)
@@ -30,32 +31,44 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 rosidl_get_typesupport_target(cpp_typesupport_target "${PROJECT_NAME}" "rosidl_typesupport_cpp")
 
 add_library(can_lib STATIC src/CAN.cpp)
+target_include_directories(can_lib PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
 target_link_libraries(can_lib ${cpp_typesupport_target} CAN26)
 ament_target_dependencies(
   can_lib
   rclcpp
   rcl_interfaces
+  std_msgs
 )
+target_compile_features(can_lib PUBLIC c_std_99 cxx_std_17) # Require C99 and C++17
 
+add_executable(CANBoard
+  src/CANBoard.cpp)
 add_executable(CANReceiver
   src/CANReceiver.cpp)
 add_executable(CANSender
   src/CANSender.cpp)
 
-target_include_directories(CANReceiver PUBLIC
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<INSTALL_INTERFACE:include>)
-target_include_directories(CANSender PUBLIC
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<INSTALL_INTERFACE:include>)
+# target_include_directories(CANBoard PUBLIC
+#   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+#   $<INSTALL_INTERFACE:include>)
+# target_include_directories(CANReceiver PUBLIC
+#   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+#   $<INSTALL_INTERFACE:include>)
+# target_include_directories(CANSender PUBLIC
+#   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+#   $<INSTALL_INTERFACE:include>)
 
+target_link_libraries(CANBoard can_lib)
 target_link_libraries(CANReceiver can_lib)
 target_link_libraries(CANSender can_lib)
 
-target_compile_features(CANReceiver PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
-target_compile_features(CANSender PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
+# target_compile_features(CANReceiver PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
+# target_compile_features(CANSender PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
 
 install(TARGETS
+  CANBoard
   CANReceiver
   CANSender
   DESTINATION lib/${PROJECT_NAME}

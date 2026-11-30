@@ -2,35 +2,32 @@
 
 #include "CAN.h"
 
-namespace can { /*
+#include <std_msgs/msg/float32.hpp>
 
-constexpr auto jointMotorMap = frozen::make_unordered_map<frozen::string, CANDevice_t>(
-  {
-    {"armBase", CANDevice_t{CAN_UUID_BLDC_BASE, 1, 0, 0}}
-  }
-);
+namespace can {
 
-constexpr auto velocityMap = frozen::make_unordered_map<CANDeviceUUID_t, double>(
-  {
-    {CAN_UUID_BLDC_BASE, 10.0}
-  }
-);
+class CANBoard : public rclcpp::Node {
+public:
+  CANBoard();
 
-this->timer_ = this->create_wall_timer(std::chrono::milliseconds(333), std::bind(Controller::periodicTask, this));
+private:
+  std::string id_;
+  CANDevice_t can_device_;
+  can::msg::CANDevice ros_device_;
 
-void Controller::periodicTask() {
-  std::lock_guard lock(this->mutex_);
-  for (const auto pair : this->last_motor_power_) {
-    const uint16_t motor = pair.first;
-    const double vel = pair.second;
+  std::mutex mutex_;
+  float input_vel_;
 
-    if (vel != 0.0) {
-      CANDevice_t jetson = CANDevice_t{ 0, 0, 0, 0x1 };
-      CANPacket_t packet = CANMotorPacket_BLDC_SetInputVelocity(jetson, CANDevice_t{motor, 0, 1, 0}, vel, 0.0f);
+  rclcpp::Subscription<std_msgs::msg::Float32>::SharedPtr power_sub_;
+  rclcpp::Publisher<can::msg::CANPacket>::SharedPtr can_pub_;
 
-      this->can_pub_->publish(can::can2ros_packet(packet));
-    }
-  }
-}
+  // std::thread power_repeat_thread_;
+  rclcpp::TimerBase::SharedPtr timer_;
 
-*/ } // namespace can
+  void setPower(const std_msgs::msg::Float32::SharedPtr msg);
+  void setVelocity(float velocity);
+
+  void sendVelocity();
+};
+
+} // namespace can
