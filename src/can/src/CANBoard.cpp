@@ -24,23 +24,36 @@ CANBoard::CANBoard() : Node("CANBoard"), input_vel_(0.0f) {
   );
 
   this->can_pub_ = this->create_publisher<can::msg::CANPacket>("/can/tx", rclcpp::QoS(rclcpp::KeepAll()));
+
+  // ODrive setup
+  CANPacket_t p = CANMotorPacket_BLDC_SetInputMode(can::JETSON_DEVICE, this->can_device_, BLDC_VELOCITY_CONTROL, BLDC_VEL_RAMP_INPUT);
+  this->can_pub_->publish(can::can2ros_packet(p));
 }
 
 void CANBoard::setPower(const std_msgs::msg::Float32::SharedPtr msg) {
-  auto it = can::deviceVelocityMap.find(this->can_device_.deviceUUID);
-  if (it != can::deviceVelocityMap.end()) {
-    std::unique_lock lock(this->mutex_);
-    // messy
-    if (this->input_vel_ != 0.0f && msg->data == 0.0f) {
-      can::msg::CANPacket packet = createMotorVelocityPacket(
-        this->can_device_, 0.0f
-      );
-
-      this->can_pub_->publish(packet);
+  if (msg->data != 0.0f) {
+    auto it = can::deviceVelocityMap.find(this->can_device_.deviceUUID);
+    if (it == can::deviceVelocityMap.end()) {
+      RCLCPP_WARN(this->get_logger(), "No velocity map for board %s! Ignoring..", this->id_.c_str());
+      return;
     }
 
-    this->input_vel_ = msg->data * it->second;
+    this->setVelocity(msg->data * it->second);
+  } else {
+    this->setState(BLDC_AXIS_IDLE);
+
+    can::msg::CANPacket p = createMotorVelocityPacket(
+      this->can_device_, 0.0f
+    );
+
+    this->can_pub_->publish(p);
+    this->setVelocity(0.0f);
   }
+}
+
+void CANBoard::setState(uint32_t state) {
+  CANPacket_t p = CANMotorPacket_BLDC_SetAxisState(can::JETSON_DEVICE, this->can_device_, state);
+  this->can_pub_->publish(can2ros_packet(p));
 }
 
 void CANBoard::setVelocity(float velocity) {
@@ -52,6 +65,8 @@ void CANBoard::sendVelocity() {
   std::unique_lock lock(this->mutex_, std::defer_lock);
   if (lock.try_lock()) {
     if (this->input_vel_ != 0.0f) {
+      this->setState(BLDC_AXIS_CLOSED_LOOP_CONTROL);
+
       can::msg::CANPacket packet = createMotorVelocityPacket(
         this->can_device_, this->input_vel_
       );

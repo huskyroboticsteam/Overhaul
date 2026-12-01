@@ -27,6 +27,8 @@ private:
   void setPower(const std_msgs::msg::Float32::SharedPtr msg);
   void setVelocity(float velocity);
 
+  void setState(uint32_t state);
+
   void sendVelocity();
 };
 
