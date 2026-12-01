@@ -1,3 +1,3 @@
 string type
 
-geometry_msgs/Twist dir
+geometry_msgs/Vector3 dir

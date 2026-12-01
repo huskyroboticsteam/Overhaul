@@ -26,7 +26,7 @@ MissionControlBridge::MissionControlBridge() : Node("mc_node"), server_() {
   this->server_.set_message_handler([&](websocketpp::connection_hdl hdl, message_t msg) { this->onMessage(hdl, msg); });
 
   this->drive_pub_ =
-      this->create_publisher<geometry_msgs::msg::Twist>("mc/drive_request", rclcpp::QoS(rclcpp::KeepAll()));
+      this->create_publisher<geometry_msgs::msg::Vector3>("mc/drive_request", rclcpp::QoS(rclcpp::KeepAll()));
 
   this->elbow_pub_ =
       this->create_publisher<std_msgs::msg::Float64>("mc/elbow_power", rclcpp::QoS(rclcpp::KeepAll()));
@@ -51,12 +51,9 @@ MissionControlBridge::~MissionControlBridge() {
 }
 
 void MissionControlBridge::handleDriveRequest(const mc::msg::DriveRequest::SharedPtr msg) const {
-  geometry_msgs::msg::Twist dir = msg->dir;
-  geometry_msgs::msg::Vector3 drive = dir.linear;
-  geometry_msgs::msg::Vector3 orientation = dir.angular;
+  geometry_msgs::msg::Vector3 dir = msg->dir;
 
-  RCLCPP_DEBUG(this->get_logger(), "%f, %f, %f (%f, %f, %f)", drive.x, drive.y, drive.z, orientation.x, orientation.y,
-               orientation.z);
+  RCLCPP_INFO(this->get_logger(), "drive: forward=%f rotate=%f", dir.x, dir.y);
 
   this->drive_pub_->publish(dir);
 }
@@ -94,7 +91,7 @@ void MissionControlBridge::handleJointPowerRequest(const mc::msg::JointPowerRequ
   } else if (motor->second == "wristRoll") {
     this->wristRoll_pub_->publish(std_msgs::build<std_msgs::msg::Float64>().data(power));
   } else if (motor->second == "handActuator") {
-    this->wristRoll_pub_->publish(std_msgs::build<std_msgs::msg::Float64>().data(power));
+    this->handActuator_pub_->publish(std_msgs::build<std_msgs::msg::Float64>().data(power));
   }
 }
 
@@ -134,8 +131,8 @@ void MissionControlBridge::onMessage(websocketpp::connection_hdl hdl,
     handleJointPowerRequest(req);
   } else if (j["type"]=="driveRequest") {
     auto req = std::make_shared<mc::msg::DriveRequest>();
-    req->dir.linear.x = j.value("straight", 0.0);
-    req->dir.angular.z = 0.0 - j.value("steer", 0.0);
+    req->dir.x = j.value("straight", 0.0);
+    req->dir.y = 0.0 - j.value("steer", 0.0);
     handleDriveRequest(req);
   }
 }

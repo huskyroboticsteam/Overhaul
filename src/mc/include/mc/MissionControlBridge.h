@@ -36,7 +36,7 @@ private:
   uint16_t port_;
   websocketpp::server<websocketpp::config::asio> server_;
   // publishers
-  rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr drive_pub_;
+  rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr drive_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr elbow_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr shoulder_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr hand_pub_;
