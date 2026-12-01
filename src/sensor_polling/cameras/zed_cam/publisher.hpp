@@ -3,6 +3,7 @@
 #include <sl/Camera.hpp>
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
+#include "sensor_msgs/msg/imu.hpp"
 #include <opencv2/opencv.hpp>
 #include "cv_bridge/cv_bridge.hpp"
 
@@ -24,6 +25,7 @@ private:
     rclcpp::TimerBase::SharedPtr timer_cam_image_publisher_;
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_right_cam_;
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_left_cam_;
+    rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr publisher_imu_;
     bool object_detection_enabled_ = false;
     bool body_tracking_enabled_ = false;
 };

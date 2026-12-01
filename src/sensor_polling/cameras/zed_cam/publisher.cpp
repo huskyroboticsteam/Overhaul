@@ -25,6 +25,7 @@ ZedCamPublisher::ZedCamPublisher()
     zed_cam_.enablePositionalTracking(get_positional_tracking_params());
     publisher_right_cam_ = create_publisher<sensor_msgs::msg::Image>("/video/zed/right", 10);
     publisher_left_cam_ = create_publisher<sensor_msgs::msg::Image>("/video/zed/left", 10);
+    publisher_imu_ = create_publisher<sensor_msgs::msg::Imu>("/imu/zed", 10);
 
     timer_cam_image_publisher_ = create_wall_timer(
         1000ms / init_params_.camera_fps,
