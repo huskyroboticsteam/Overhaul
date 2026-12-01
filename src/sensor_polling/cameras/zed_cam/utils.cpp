@@ -86,3 +86,18 @@ std::string interpret_error_code(sl::ERROR_CODE err) {
             return "Unknown error code.";
     }
 }
+
+std::string interpret_health_status(sl::
+HealthStatus health_status) {
+    if (health_status.low_image_quality) {
+        return "Low image quality";
+    } else if (health_status.low_lighting) {
+        return "Low lighting";
+    } else if (health_status.low_depth_reliability) {
+        return "Low depth reliability";
+    } else if (health_status.low_motion_sensors_reliability) {
+        return "Low motion sensors reliability";
+    } else {
+        return "Unknown health status";
+    }
+}

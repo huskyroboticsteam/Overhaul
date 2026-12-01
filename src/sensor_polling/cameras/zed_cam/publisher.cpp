@@ -23,14 +23,12 @@ ZedCamPublisher::ZedCamPublisher()
     }
     runtime_params_ = get_runtime_params();
     zed_cam_.enablePositionalTracking(get_positional_tracking_params());
-    zed_cam_.enableObjectDetection(get_object_detection_params());
-    zed_cam_.setCustomObjectDetectionRuntimeParameters(get_custom_object_detection_runtime_params());
     publisher_right_cam_ = create_publisher<sensor_msgs::msg::Image>("/video/zed/right", 10);
     publisher_left_cam_ = create_publisher<sensor_msgs::msg::Image>("/video/zed/left", 10);
 
     timer_cam_image_publisher_ = create_wall_timer(
         1000ms / init_params_.camera_fps,
-        std::bind(&ZedCamPublisher::image_publisher_callback, this));
+        std::bind(&ZedCamPublisher::image_and_imu_publisher_callback, this));
 }
 
 int main(int argc, char * argv[])

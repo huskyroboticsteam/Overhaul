@@ -100,10 +100,41 @@ sl::CustomObjectDetectionRuntimeParameters get_custom_object_detection_runtime_p
     obj_det_properties.is_grounded = true;
     obj_det_properties.is_static = true;
     obj_det_properties.tracking_timeout = 0.2f;
-    // do more stuff
-    sl::CustomObjectDetectionRuntimeParameters obj_det_runtime_params;
+    obj_det_properties.object_acceleration_preset = sl::OBJECT_ACCELERATION_PRESET::LOW;
+    
+    sl::ObjectTrackingParameters obj_tracking_params;
+    obj_tracking_params.object_acceleration_preset = sl::OBJECT_ACCELERATION_PRESET::LOW;
+    obj_tracking_params.min_velocity_threshold = 0.5f;
+    obj_tracking_params.prediction_timeout_s = 0.4f;
+    obj_tracking_params.min_confirmation_time_s = 0.2f;
+    obj_det_properties.object_tracking_parameters = obj_tracking_params;
 
+    sl::CustomObjectDetectionRuntimeParameters obj_det_runtime_params(obj_det_properties);
     return obj_det_runtime_params;
+}
+
+sl::BodyTrackingParameters get_body_tracking_params() {
+    sl::BodyTrackingParameters body_tracking_params;
+    body_tracking_params.enable_tracking = true;
+    body_tracking_params.instance_module_id = 1;
+    body_tracking_params.enable_segmentation = false;
+    body_tracking_params.detection_model = sl::BODY_TRACKING_MODEL::HUMAN_BODY_FAST;  // or HUMAN_BODY_MEDIUM 
+    body_tracking_params.model_gen = sl::BODY_TRACKING_MODEL_GEN::GEN_1;  // can switch to gen 2 only if using HUMAN_BODY_MEDIUM
+    body_tracking_params.enable_body_fitting = true;  
+    body_tracking_params.body_format = sl::BODY_FORMAT::BODY_18;
+    body_tracking_params.body_selection = sl::BODY_KEYPOINTS_SELECTION::FULL;
+    body_tracking_params.max_range = -1.f;  
+    body_tracking_params.prediction_timeout_s = 0.3f;
+    body_tracking_params.allow_reduced_precision_inference = false;  // hopefully not needed bc of manual start/stop
+    return body_tracking_params;
+}
+
+sl::BodyTrackingRuntimeParameters get_body_tracking_runtime_params() {
+    sl::BodyTrackingRuntimeParameters body_tracking_runtime_params;
+    body_tracking_runtime_params.detection_confidence_threshold = 40.f;  
+    body_tracking_runtime_params.minimum_keypoints_threshold = 11;
+    body_tracking_runtime_params.skeleton_smoothing = 0.2f;  
+    return body_tracking_runtime_params;
 }
 // body tracking
 // sensors
