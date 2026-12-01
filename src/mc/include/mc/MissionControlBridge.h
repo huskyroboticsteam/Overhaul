@@ -2,7 +2,7 @@
 
 #include <mc/msg/drive_request.hpp>
 #include <mc/msg/joint_power_request.hpp>
-#include <std_msgs/msg/float32.hpp>
+#include <std_msgs/msg/float64.hpp>
 
 #include <frozen/string.h>
 #include <frozen/unordered_map.h>
