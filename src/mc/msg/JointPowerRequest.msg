@@ -1,3 +1,3 @@
 string joint
 
-float32 power
+float64 power

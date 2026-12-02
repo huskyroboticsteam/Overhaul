@@ -28,6 +28,9 @@ MissionControlBridge::MissionControlBridge() : Node("mc_node"), server_() {
   this->drive_pub_ =
       this->create_publisher<geometry_msgs::msg::Vector3>("mc/drive_request", rclcpp::QoS(rclcpp::KeepAll()));
 
+  this->operationMode_pub_ =
+    this->create_publisher<std_msgs::msg::String>("mc/operation_mode", rclcpp::QoS(rclcpp::KeepAll()));
+
   this->elbow_pub_ =
       this->create_publisher<std_msgs::msg::Float64>("mc/elbow_power", rclcpp::QoS(rclcpp::KeepAll()));
   this->shoulder_pub_ =
@@ -48,6 +51,23 @@ MissionControlBridge::MissionControlBridge() : Node("mc_node"), server_() {
 
 MissionControlBridge::~MissionControlBridge() {
   RCLCPP_INFO(this->get_logger(), "shutting down...");
+}
+
+void MissionControlBridge::handleEmergencyStop(bool msg) const {
+  if (msg) {
+    RCLCPP_INFO(this->get_logger(), "EMERGENCY STOP requested.");
+  }
+
+  // TODO: invoke the "e_stop" action
+}
+
+void MissionControlBridge::handleOperationMode(const std::string msg) const {
+  std_msgs::msg::String mode;
+  mode.data = msg;
+
+  RCLCPP_INFO(this->get_logger(), "operation mode: %s", mode.data.c_str());
+
+  this->operationMode_pub_->publish(mode);
 }
 
 void MissionControlBridge::handleDriveRequest(const mc::msg::DriveRequest::SharedPtr msg) const {
@@ -134,6 +154,11 @@ void MissionControlBridge::onMessage(websocketpp::connection_hdl hdl,
     req->dir.x = j.value("straight", 0.0);
     req->dir.y = 0.0 - j.value("steer", 0.0);
     handleDriveRequest(req);
+  } else if (j["type"]=="emergencyStopRequest") {
+    bool stop = j.value("stop", false);
+    handleEmergencyStop(stop);
+  } else if (j["type"] == "operationModeRequest") {
+    handleOperationMode(j.value("mode", std::string()));
   }
 }
 

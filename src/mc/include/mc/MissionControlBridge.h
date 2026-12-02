@@ -3,6 +3,7 @@
 #include <mc/msg/drive_request.hpp>
 #include <mc/msg/joint_power_request.hpp>
 #include <std_msgs/msg/float64.hpp>
+#include <std_msgs/msg/string.hpp>
 
 #include <frozen/string.h>
 #include <frozen/unordered_map.h>
@@ -28,6 +29,8 @@ public:
 
   void tryConnect();
 
+  void handleEmergencyStop(bool msg) const;
+  void handleOperationMode(const std::string mode) const;
   void handleDriveRequest(const mc::msg::DriveRequest::SharedPtr msg) const;
   void handleJointPowerRequest(const mc::msg::JointPowerRequest::SharedPtr msg) const;
 
@@ -45,6 +48,8 @@ private:
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr wristPitch_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr wristRoll_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr handActuator_pub_;
+
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr operationMode_pub_;
 
   rclcpp::TimerBase::SharedPtr timer_;
 
