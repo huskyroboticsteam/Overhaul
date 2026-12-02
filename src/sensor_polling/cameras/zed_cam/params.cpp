@@ -136,3 +136,12 @@ sl::BodyTrackingRuntimeParameters get_body_tracking_runtime_params() {
     body_tracking_runtime_params.skeleton_smoothing = 0.2f;  
     return body_tracking_runtime_params;
 }
+
+sl::VoxelMeasureParameters get_voxel_measure_params() {
+    sl::VoxelMeasureParameters voxel_measure_params;
+    voxel_measure_params.voxel_size = 0.005f;  
+    voxel_measure_params.centroid = true;  
+    voxel_measure_params.resolution_mode = sl::VOXELIZATION_MODE::STEREO_UNCERTAINTY;
+    voxel_measure_params.resolution_scale = 0.2f;  
+    return voxel_measure_params;
+}

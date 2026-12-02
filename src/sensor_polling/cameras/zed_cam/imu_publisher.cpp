@@ -2,8 +2,8 @@
 
 void ZedCamNode::imu_publisher_callback() {
     std::vector<sl::SensorsData> sensors_data_vec;
-    ERROR_CODE err_sens = zed_cam_.getSensorsDataBatch(sensors_data_vec);
-    if (err_sens != ERROR_CODE::SUCCESS) {
+    sl::ERROR_CODE err_sens = zed_cam_.getSensorsDataBatch(sensors_data_vec);
+    if (err_sens != sl::ERROR_CODE::SUCCESS) {
         RCLCPP_ERROR(get_logger(), "Error: Could not retrieve sensor data from ZED camera. Received error code: %s", interpret_error_code(err_sens).c_str());
     } else {
         for (const auto& sensors_data_ : sensors_data_vec) {

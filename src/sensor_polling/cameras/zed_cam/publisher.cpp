@@ -25,6 +25,13 @@ ZedCamNode::ZedCamNode() : Node("zed_cam_node")
     publisher_left_cam_ = create_publisher<sensor_msgs::msg::Image>("/video/zed/left", 10);
     publisher_imu_ = create_publisher<sensor_msgs::msg::Imu>("/imu/zed", 10);
     publisher_odom_ = create_publisher<nav_msgs::msg::Odometry>("/odom/zed", 10);
+    publisher_depth_map_left_ = create_publisher<sensor_msgs::msg::Image>("/depth/zed/left", 10);
+    publisher_depth_map_right_ = create_publisher<sensor_msgs::msg::Image>("/depth/zed/right", 10);
+    publisher_point_cloud_left = create_publisher<sensor_msgs::msg::PointCloud2>("/point_cloud/zed/left", 10);
+    publisher_point_cloud_right = create_publisher<sensor_msgs::msg::PointCloud2>("/point_cloud/zed/right", 10);
+    timer_depth_publisher_ = create_wall_timer(
+        1000ms / init_params_.camera_fps,
+        std::bind(&ZedCamNode::depth_publisher_callback, this));
     timer_cam_image_publisher_ = create_wall_timer(
         1000ms / init_params_.camera_fps,
         std::bind(&ZedCamNode::image_publisher_callback, this));
