@@ -87,8 +87,7 @@ std::string interpret_error_code(sl::ERROR_CODE err) {
     }
 }
 
-std::string interpret_health_status(sl::
-HealthStatus health_status) {
+std::string interpret_health_status(sl::HealthStatus health_status) {
     if (health_status.low_image_quality) {
         return "Low image quality";
     } else if (health_status.low_lighting) {
