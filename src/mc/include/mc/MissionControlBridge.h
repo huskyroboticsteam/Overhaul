@@ -29,7 +29,8 @@ public:
 
   void tryConnect();
 
-  void handleEmergencyStop(bool msg) const;
+  void handleEmergencyStop(bool stop) const;
+  void handleEnableMotors(bool enable) const;
   void handleOperationMode(const std::string mode) const;
   void handleDriveRequest(const mc::msg::DriveRequest::SharedPtr msg) const;
   void handleJointPowerRequest(const mc::msg::JointPowerRequest::SharedPtr msg) const;
@@ -48,6 +49,8 @@ private:
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr wristPitch_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr wristRoll_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr handActuator_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr laser_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr lights_pub_;
 
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr operationMode_pub_;
 
@@ -66,6 +69,8 @@ constexpr auto jointMotorMap = frozen::make_unordered_map<frozen::string, frozen
     { "wristPitch", "wristPitch" },
     { "wristRoll", "wristRoll" },
     { "handActuator", "handActuator" },
+    { "laser", "laser" },
+    { "lights", "lights" },
 });
 
 }  // namespace mc

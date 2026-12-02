@@ -47,18 +47,31 @@ MissionControlBridge::MissionControlBridge() : Node("mc_node"), server_() {
       this->create_publisher<std_msgs::msg::Float64>("mc/wristRoll_power", rclcpp::QoS(rclcpp::KeepAll()));
   this->handActuator_pub_ =
       this->create_publisher<std_msgs::msg::Float64>("mc/handActuator_power", rclcpp::QoS(rclcpp::KeepAll()));
+  this->laser_pub_ =
+      this->create_publisher<std_msgs::msg::Float64>("mc/laser_power", rclcpp::QoS(rclcpp::KeepAll()));
+  this->lights_pub_ =
+      this->create_publisher<std_msgs::msg::Float64>("mc/lights_power", rclcpp::QoS(rclcpp::KeepAll()));
 }
 
 MissionControlBridge::~MissionControlBridge() {
   RCLCPP_INFO(this->get_logger(), "shutting down...");
 }
 
-void MissionControlBridge::handleEmergencyStop(bool msg) const {
-  if (msg) {
-    RCLCPP_INFO(this->get_logger(), "EMERGENCY STOP requested.");
+void MissionControlBridge::handleEmergencyStop(bool stop) const {
+  RCLCPP_DEBUG(this->get_logger(), "emergency stop request: stop=%s", stop ? "true" : "false");
+
+  if (stop) {
+    RCLCPP_WARN(this->get_logger(), "e_stop action server is not set up");
   }
 
   // TODO: invoke the "e_stop" action
+}
+
+void MissionControlBridge::handleEnableMotors(bool enable) const {
+  RCLCPP_DEBUG(this->get_logger(), "enable motors request: %s", enable ? "enable" : "disable");
+  RCLCPP_WARN(this->get_logger(), "the motor action server is not set up");
+
+  // TODO: send the enable-motors action
 }
 
 void MissionControlBridge::handleOperationMode(const std::string msg) const {
@@ -112,6 +125,10 @@ void MissionControlBridge::handleJointPowerRequest(const mc::msg::JointPowerRequ
     this->wristRoll_pub_->publish(std_msgs::build<std_msgs::msg::Float64>().data(power));
   } else if (motor->second == "handActuator") {
     this->handActuator_pub_->publish(std_msgs::build<std_msgs::msg::Float64>().data(power));
+  } else if (motor->second == "laser") {
+    this->laser_pub_->publish(std_msgs::build<std_msgs::msg::Float64>().data(power));
+  } else if (motor->second == "lights") {
+    this->lights_pub_->publish(std_msgs::build<std_msgs::msg::Float64>().data(power));
   }
 }
 
@@ -159,6 +176,8 @@ void MissionControlBridge::onMessage(websocketpp::connection_hdl hdl,
     handleEmergencyStop(stop);
   } else if (j["type"] == "operationModeRequest") {
     handleOperationMode(j.value("mode", std::string()));
+  } else if (j["type"] == "enableMotorsRequest") {
+    handleEnableMotors(j.value("enabled", true));
   }
 }
 
