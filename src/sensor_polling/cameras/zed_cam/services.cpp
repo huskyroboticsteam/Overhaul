@@ -24,8 +24,10 @@ void ZedCamNode::stopBodyTracking(std::shared_ptr<std_srvs::srv::Empty::Request>
 
 void ZedCamNode::get_object_detection_enabled(std::shared_ptr<std_srvs::srv::Trigger::Request> request, std::shared_ptr<std_srvs::srv::Trigger::Response> response) {
     response->success = object_detection_enabled_;
+    response->message = object_detection_enabled_ ? "true" : "false";
 }
 
 void ZedCamNode::get_body_tracking_enabled(std::shared_ptr<std_srvs::srv::Trigger::Request> request, std::shared_ptr<std_srvs::srv::Trigger::Response> response) {
     response->success = body_tracking_enabled_;
+    response->message = body_tracking_enabled_ ? "true" : "false";
 }

@@ -100,3 +100,18 @@ std::string interpret_health_status(sl::HealthStatus health_status) {
         return "Unknown health status";
     }
 }
+
+std::string interpret_positional_tracking_state(sl::POSITIONAL_TRACKING_STATE state) {
+    switch (state) {
+        case sl::POSITIONAL_TRACKING_STATE::OFF:
+            return "Positional tracking is OFF.";
+        case sl::POSITIONAL_TRACKING_STATE::FPS_TOO_LOW :
+            return "The effective FPS is too low to provide accurate motion tracking results.";
+        case sl::POSITIONAL_TRACKING_STATE::SEARCHING_FLOOR_PLANE:
+            return "Searching for a valid floor plane.";
+        case sl::POSITIONAL_TRACKING_STATE::UNAVAILABLE:
+            return "The tracking module was unable to perform tracking from the previous frame to the current frame.";
+        default:
+            return "Unknown positional tracking state.";
+    }
+}

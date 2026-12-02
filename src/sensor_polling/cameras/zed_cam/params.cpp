@@ -136,5 +136,3 @@ sl::BodyTrackingRuntimeParameters get_body_tracking_runtime_params() {
     body_tracking_runtime_params.skeleton_smoothing = 0.2f;  
     return body_tracking_runtime_params;
 }
-// body tracking
-// sensors

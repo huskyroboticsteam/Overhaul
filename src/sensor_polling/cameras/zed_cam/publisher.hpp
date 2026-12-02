@@ -22,6 +22,10 @@ private:
     void image_publisher_callback();
     void imu_publisher_callback();
     void odom_publisher_callback();
+    // depth
+    // point cloud
+    // body tracking
+    // object detection
 
     // service callbacks
     void start_object_detection(std::shared_ptr<std_srvs::srv::Empty::Request> request, std::shared_ptr<std_srvs::srv::Empty::Response> response);
@@ -63,5 +67,7 @@ sl::PositionalTrackingParameters get_positional_tracking_params();
 sl::InitParameters get_camera_init_params();
 sl::BodyTrackingParameters get_body_tracking_params();
 sl::BodyTrackingRuntimeParameters get_body_tracking_runtime_params();
+
 std::string interpret_error_code(sl::ERROR_CODE err);
 std::string interpret_health_status(sl::HealthStatus health_status);
+std::string interpret_positional_tracking_state(sl::POSITIONAL_TRACKING_STATE state);
