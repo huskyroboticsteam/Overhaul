@@ -6,6 +6,7 @@ from rclpy.node import Node
 
 from pynput import keyboard
 
+from std_msgs.msg import Float32
 from std_msgs.msg import String
 from geometry_msgs.msg import Twist
 
@@ -15,6 +16,7 @@ class Controller(Node):
     def __init__(self):
         super().__init__('controller')
         self.direction_publisher_ = self.create_publisher(Twist, 'direction', 10)
+        self.shoudler_publisher = self.create_publisher(Float32, 'joint/armBase/power', 10)
         self.vector_ = Twist() # Desired vector
 
         # Setup default vector
@@ -31,6 +33,14 @@ class Controller(Node):
             self.vector_.linear.x = 1.0
         if key == keyboard.KeyCode.from_char("d"):
             self.vector_.linear.y = 1.0
+        if key == keyboard.KeyCode.from_char("e"):
+            msg = Float32()
+            msg.data = -0.5
+            self.shoudler_publisher.publish(msg)
+        if key == keyboard.KeyCode.from_char("r"):
+            msg = Float32()
+            msg.data = 0.5
+            self.shoudler_publisher.publish(msg)
 
         print("Current vec " + str(self.vector_))
 
@@ -41,6 +51,10 @@ class Controller(Node):
         # I am lazy, prob reset only for lifted key
         self.vector_.linear.x = self.vector_.linear.y = self.vector_.linear.z = 0.0 
         self.vector_.angular.x = self.vector_.angular.y = self.vector_.angular.z = 0.0 
+        msg = Float32()
+        msg.data = 0.0
+        self.shoudler_publisher.publish(msg)
+
         pass
 
     
