@@ -58,8 +58,9 @@ sl::RuntimeParameters get_runtime_params() {
 sl::PositionalTrackingParameters get_positional_tracking_params() {
     sl::PositionalTrackingParameters tracking_params;
     sl::Rotation rot;
+    rot.setEulerAngles(sl::Vector3<float>(0.0, 0.0, 0.0), true);
     tracking_params.initial_world_transform = sl::Transform(
-        rot.setEulerAngles(sl::Vector3<float>(0.0, 0.0, 0.0), true), 
+        rot, 
         sl::Translation(0, 0, 0)
     );
     tracking_params.enable_area_memory = true;
