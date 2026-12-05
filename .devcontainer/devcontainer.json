@@ -10,7 +10,8 @@
         }
     },
     "runArgs": [
-        "--network=host"
+        "--network=host",
+        "--ipc=host"
     ],
     "workspaceFolder": "/home/ws",
     "workspaceMount": "source=${localWorkspaceFolder},target=/home/ws,type=bind",

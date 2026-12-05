@@ -65,7 +65,7 @@ void CANBoard::sendVelocity() {
   std::unique_lock lock(this->mutex_, std::defer_lock);
   if (lock.try_lock()) {
     if (this->input_vel_ != 0.0f) {
-      this->setState(BLDC_AXIS_CLOSED_LOOP_CONTROL);
+      this->setState(BLDC_AXIS_LOCKIN_SPIN);
 
       can::msg::CANPacket packet = createMotorVelocityPacket(
         this->can_device_, this->input_vel_
