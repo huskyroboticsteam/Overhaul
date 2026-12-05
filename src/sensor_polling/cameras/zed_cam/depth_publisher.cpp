@@ -1,25 +1,25 @@
 #include "publisher.hpp"
 
 void ZedCamNode::depth_publisher_callback() {
-    shared_ptr<sensor_msgs::msg::Image> depth_image_left = get_depth_map(sl::MEASURE::DEPTH, "zed_left_camera");    
+    std::shared_ptr<sensor_msgs::msg::Image> depth_image_left = get_depth_map(sl::MEASURE::DEPTH, "zed_left_camera");    
     if (depth_image_left != nullptr) {
         publisher_depth_map_left_->publish(*depth_image_left);
     }
-    shared_ptr<sensor_msgs::msg::Image> depth_image_right = get_depth_map(sl::MEASURE::DEPTH_RIGHT, "zed_right_camera");
+    std::shared_ptr<sensor_msgs::msg::Image> depth_image_right = get_depth_map(sl::MEASURE::DEPTH_RIGHT, "zed_right_camera");
     if (depth_image_right != nullptr) {
         publisher_depth_map_right_->publish(*depth_image_right);
     }
-    shared_ptr<sensor_msgs::msg::PointCloud2> point_cloud = get_point_cloud(sl::MEASURE::XYZBGRA, "zed_left_camera");
+    std::shared_ptr<sensor_msgs::msg::PointCloud2> point_cloud = get_point_cloud(sl::MEASURE::XYZBGRA, "zed_left_camera");
     if (point_cloud != nullptr) {
         publisher_point_cloud_left_->publish(*point_cloud);
     }
-    shared_ptr<sensor_msgs::msg::PointCloud2> point_cloud_right = get_point_cloud(sl::MEASURE::XYZBGRA_RIGHT, "zed_right_camera");
+    std::shared_ptr<sensor_msgs::msg::PointCloud2> point_cloud_right = get_point_cloud(sl::MEASURE::XYZBGRA_RIGHT, "zed_right_camera");
     if (point_cloud_right != nullptr) {
         publisher_point_cloud_right_->publish(*point_cloud_right);
     }
 }
 
-shared_ptr<sensor_msgs::msg::Image> ZedCamNode::get_depth_map(sl::MEASURE measure, std::string frame_id) {
+std::shared_ptr<sensor_msgs::msg::Image> ZedCamNode::get_depth_map(sl::MEASURE measure, std::string frame_id) {
     sl::Mat depth_map;
     sl::ERROR_CODE err = zed_cam_.retrieveMeasure(depth_map, measure, sl::MEM::CPU);
     if (err != sl::ERROR_CODE::SUCCESS) {
@@ -34,7 +34,7 @@ shared_ptr<sensor_msgs::msg::Image> ZedCamNode::get_depth_map(sl::MEASURE measur
     return message;
 }
 
-shared_ptr<sensor_msgs::msg::PointCloud2> ZedCamNode::get_point_cloud(sl::MEASURE measure, std::string frame_id) {
+std::shared_ptr<sensor_msgs::msg::PointCloud2> ZedCamNode::get_point_cloud(sl::MEASURE measure, std::string frame_id) {
     sl::Mat point_cloud;
     sl::ERROR_CODE err = zed_cam_.retrieveVoxelMeasure(point_cloud, measure, sl::MEM::CPU, get_voxel_measure_params());
     if (err != sl::ERROR_CODE::SUCCESS) {
