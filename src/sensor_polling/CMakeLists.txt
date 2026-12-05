@@ -24,6 +24,7 @@ find_package(Threads REQUIRED)
 find_package(cv_bridge REQUIRED)
 find_package(image_transport REQUIRED)
 find_package(vision_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
 
 if (BUILD_FOR_ROVER)
   find_package(OpenCV 4.8 EXACT REQUIRED)
@@ -80,7 +81,7 @@ if (BUILD_FOR_ROVER)
       set(ZED_LIBS ${ZED_STATIC_LIBRARIES} ${CUDA_CUDA_LIBRARY} ${CUDA_LIBRARY})
   endif()
 
-  ament_target_dependencies(zed_cam rclcpp sensor_msgs std_msgs geometry_msgs zed_msgs cv_bridge image_transport OpenCV vision_msgs std_srvs)
+  ament_target_dependencies(zed_cam rclcpp sensor_msgs std_msgs geometry_msgs zed_msgs cv_bridge image_transport OpenCV vision_msgs std_srvs nav_msgs)
   target_link_libraries(zed_cam ${ZED_LIBS} Threads::Threads)
 endif()
 

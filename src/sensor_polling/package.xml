@@ -21,6 +21,7 @@
   <depend>image_transport</depend>
   <depend>libopencv-dev</depend>
   <depend>zed_msgs</depend>
+  <depend>nav_msgs</depend>
 
 
   <exec_depend>rclpy</exec_depend>
