@@ -58,7 +58,7 @@ sl::RuntimeParameters get_runtime_params() {
 sl::PositionalTrackingParameters get_positional_tracking_params() {
     sl::PositionalTrackingParameters tracking_params;
     tracking_params.initial_world_transform = sl::Transform(
-        sl::Rotation::setEulerAngles(sl::Vector3<float>(0.0, 0.0, 0.0)), 
+        sl::Rotation::setEulerAngles(sl::Vector3<float>(0.0, 0.0, 0.0), true), 
         sl::Translation(0, 0, 0)
     );
     tracking_params.enable_area_memory = true;
@@ -88,7 +88,7 @@ sl::ObjectDetectionParameters get_object_detection_params() {
     obj_det_params.detection_model = sl::OBJECT_DETECTION_MODEL::CUSTOM_YOLOLIKE_BOX_OBJECTS;
     obj_det_params.allow_reduced_precision_inference = false;
     obj_det_params.instance_module_id = 0;
-    obj_det_params.custom_model_path = sl::String((rcpputils::fs::current_path() / "rover-config" / "hammer_model.onnx").string().c_str());
+    obj_det_params.custom_onnx_file = sl::String((rcpputils::fs::current_path() / "rover-config" / "hammer_model.onnx").string().c_str());
     obj_det_params.custom_onnx_dynamic_input_shape = sl::Resolution(640, 640);
     return obj_det_params;
 }
