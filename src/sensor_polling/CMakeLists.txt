@@ -64,6 +64,10 @@ if (BUILD_FOR_ROVER)
   add_executable(zed_cam
     cameras/zed_cam/publisher.cpp
     cameras/zed_cam/cam_publisher.cpp
+    cameras/zed_cam/imu_publisher.cpp
+    cameras/zed_cam/depth_publisher.cpp
+    cameras/zed_cam/object_detection_publisher.cpp
+    cameras/zed_cam/pose_publisher.cpp
     cameras/zed_cam/params.cpp
     cameras/zed_cam/services.cpp
     cameras/zed_cam/utils.cpp
