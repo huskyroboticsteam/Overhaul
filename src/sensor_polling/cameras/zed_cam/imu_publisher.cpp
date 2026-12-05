@@ -33,7 +33,7 @@ void ZedCamNode::imu_publisher_callback() {
             imu_msg.linear_acceleration_covariance = {imu_data.linear_acceleration_covariance.r00, imu_data.linear_acceleration_covariance.r01, imu_data.linear_acceleration_covariance.r02,
                                                     imu_data.linear_acceleration_covariance.r10, imu_data.linear_acceleration_covariance.r11, imu_data.linear_acceleration_covariance.r12,
                                                     imu_data.linear_acceleration_covariance.r20, imu_data.linear_acceleration_covariance.r21, imu_data.linear_acceleration_covariance.r22};
-            imu_publisher_->publish(imu_msg);
+            publisher_imu_->publish(imu_msg);
         } 
     }
 }

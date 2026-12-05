@@ -24,6 +24,6 @@ void ZedCamNode::image_publisher_callback()
     header_right.frame_id = "zed_right_camera";
     sensor_msgs::msg::Image::SharedPtr message_left = cv_bridge::CvImage(header_left, sensor_msgs::image_encodings::BGR8, cv_left_image).toImageMsg();
     sensor_msgs::msg::Image::SharedPtr message_right = cv_bridge::CvImage(header_right, sensor_msgs::image_encodings::BGR8, cv_right_image).toImageMsg();
-    left_image_publisher_->publish(*message_left);
-    right_image_publisher_->publish(*message_right);
+    publisher_left_cam_->publish(*message_left);
+    publisher_right_cam_->publish(*message_right);
 }

@@ -29,7 +29,7 @@ ZedCamNode::ZedCamNode() : Node("zed_cam_node")
     publisher_depth_map_right_ = create_publisher<sensor_msgs::msg::Image>("/depth/zed/right", 10);
     publisher_point_cloud_left_ = create_publisher<sensor_msgs::msg::PointCloud2>("/point_cloud/zed/left", 10);
     publisher_point_cloud_right_ = create_publisher<sensor_msgs::msg::PointCloud2>("/point_cloud/zed/right", 10);
-    publisher_object_detection_ = create_publisher<vision_msgs::msg::Detection2d>("/object_detection/zed", 10);
+    publisher_object_detection_ = create_publisher<vision_msgs::msg::Detection2D>("/object_detection/zed", 10);
     timer_depth_publisher_ = create_wall_timer(
         1000ms / init_params_.camera_fps,
         std::bind(&ZedCamNode::depth_publisher_callback, this));

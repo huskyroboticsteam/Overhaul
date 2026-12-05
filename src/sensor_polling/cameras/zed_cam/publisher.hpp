@@ -61,7 +61,7 @@ private:
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_depth_map_right_;
     rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr publisher_point_cloud_left_;
     rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr publisher_point_cloud_right_;
-    rclcpp::Publisher<vision_msgs::msg::Detection2d>::SharedPtr publisher_object_detection_;
+    rclcpp::Publisher<vision_msgs::msg::Detection2D>::SharedPtr publisher_object_detection_;
     rclcpp::Service<std_srvs::srv::Empty>::SharedPtr service_start_object_detection_;
     rclcpp::Service<std_srvs::srv::Empty>::SharedPtr service_stop_object_detection_;
     rclcpp::Service<std_srvs::srv::Empty>::SharedPtr service_start_body_tracking_;
