@@ -80,7 +80,7 @@ if (BUILD_FOR_ROVER)
       set(ZED_LIBS ${ZED_STATIC_LIBRARIES} ${CUDA_CUDA_LIBRARY} ${CUDA_LIBRARY})
   endif()
 
-  ament_target_dependencies(zed_cam rclcpp sensor_msgs std_msgs geometry_msgs zed_msgs cv_bridge image_transport OpenCV)
+  ament_target_dependencies(zed_cam rclcpp sensor_msgs std_msgs geometry_msgs zed_msgs cv_bridge image_transport OpenCV vision_msgs std_srvs)
   target_link_libraries(zed_cam ${ZED_LIBS} Threads::Threads)
 endif()
 
