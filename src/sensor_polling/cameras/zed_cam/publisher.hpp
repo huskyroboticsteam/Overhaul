@@ -12,7 +12,7 @@
 #include "nav_msgs/msg/odometry.hpp"
 #include "sensor_msgs/image_encodings.hpp"
 #include "sensor_msgs/point_cloud2_iterator.hpp"
-#include "vision_msgs/msg/detection2d.hpp"
+#include "vision_msgs/msg/detection2_d.hpp"
 
 class ZedCamNode : public rclcpp::Node
 {
