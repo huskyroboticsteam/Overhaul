@@ -23,6 +23,7 @@ find_package(std_srvs REQUIRED)
 find_package(Threads REQUIRED)
 find_package(cv_bridge REQUIRED)
 find_package(image_transport REQUIRED)
+find_package(vision_msgs REQUIRED)
 
 if (BUILD_FOR_ROVER)
   find_package(OpenCV 4.8 EXACT REQUIRED)

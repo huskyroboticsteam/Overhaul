@@ -6,12 +6,13 @@
 #include "sensor_msgs/msg/point_cloud2.hpp"
 #include "sensor_msgs/msg/imu.hpp"
 #include <opencv2/opencv.hpp>
-#include "cv_bridge/cv_bridge.hpp"
+#include "cv_bridge/cv_bridge.h"
 #include "std_srvs/srv/trigger.hpp"
 #include "std_srvs/srv/empty.hpp"
 #include "nav_msgs/msg/odometry.hpp"
 #include "sensor_msgs/image_encodings.hpp"
 #include "sensor_msgs/point_cloud2_iterator.hpp"
+#include "vision_msgs/msg/detection2d.hpp"
 
 class ZedCamNode : public rclcpp::Node
 {
@@ -25,8 +26,8 @@ private:
     void imu_publisher_callback();
     void odom_publisher_callback();
     void depth_publisher_callback();
+    void object_publisher_callback();
     // body tracking
-    // object detection
 
     // service callbacks
     void start_object_detection(std::shared_ptr<std_srvs::srv::Empty::Request> request, std::shared_ptr<std_srvs::srv::Empty::Response> response);
@@ -44,20 +45,23 @@ private:
     sl::Camera zed_cam_;
     sl::InitParameters init_params_;
     sl::RuntimeParameters runtime_params_;
+    sl::Objects objects_;
 
     // ROS2 objects
     rclcpp::TimerBase::SharedPtr timer_cam_image_publisher_;
     rclcpp::TimerBase::SharedPtr timer_imu_publisher_;
     rclcpp::TimerBase::SharedPtr timer_depth_publisher_;
     rclcpp::TimerBase::SharedPtr timer_odom_publisher_;
+    rclcpp::TimerBase::SharedPtr timer_detection_publisher_;
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_right_cam_;
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_left_cam_;
     rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr publisher_imu_;
     rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr publisher_odom_;
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_depth_map_left_;
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_depth_map_right_;
-    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr publisher_point_cloud_left;
-    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr publisher_point_cloud_right;
+    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr publisher_point_cloud_left_;
+    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr publisher_point_cloud_right_;
+    rclcpp::Publisher<vision_msgs::msg::Detection2d>::SharedPtr publisher_object_detection_;
     rclcpp::Service<std_srvs::srv::Empty>::SharedPtr service_start_object_detection_;
     rclcpp::Service<std_srvs::srv::Empty>::SharedPtr service_stop_object_detection_;
     rclcpp::Service<std_srvs::srv::Empty>::SharedPtr service_start_body_tracking_;

@@ -3,6 +3,7 @@
 void ZedCamNode::startObjectDetection(std::shared_ptr<std_srvs::srv::Empty::Request> request, std::shared_ptr<std_srvs::srv::Empty::Response> response) {
     zed_cam_.enableObjectDetection(get_object_detection_params());
     zed_cam_.setCustomObjectDetectionRuntimeParameters(get_custom_object_detection_runtime_params());
+    objects_ = sl::Objects();
     object_detection_enabled_ = true;
 }
 

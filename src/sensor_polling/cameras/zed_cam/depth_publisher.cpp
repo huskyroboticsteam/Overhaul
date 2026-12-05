@@ -11,11 +11,11 @@ void ZedCamNode::depth_publisher_callback() {
     }
     shared_ptr<sensor_msgs::msg::PointCloud2> point_cloud = get_point_cloud(sl::MEASURE::XYZBGRA, "zed_left_camera");
     if (point_cloud != nullptr) {
-        publisher_point_cloud_left->publish(*point_cloud);
+        publisher_point_cloud_left_->publish(*point_cloud);
     }
     shared_ptr<sensor_msgs::msg::PointCloud2> point_cloud_right = get_point_cloud(sl::MEASURE::XYZBGRA_RIGHT, "zed_right_camera");
     if (point_cloud_right != nullptr) {
-        publisher_point_cloud_right->publish(*point_cloud_right);
+        publisher_point_cloud_right_->publish(*point_cloud_right);
     }
 }
 
@@ -48,7 +48,7 @@ shared_ptr<sensor_msgs::msg::PointCloud2> ZedCamNode::get_point_cloud(sl::MEASUR
     message.header.frame_id = frame_id;
     message.header.stamp = rclcpp::Time(point_cloud.timestamp.getNanoseconds());
     int val = 1;
-    message.is_bigendian = !(*reinterpret_cast<char *>(&val) == 1);  // should be true but just in case jetson/zed is weird
+    message.is_bigendian = !(*reinterpret_cast<char *>(&val) == 1);  // should be false but just in case jetson/zed is weird
     message.is_dense = false;
     message.width = width;
     message.height = height;

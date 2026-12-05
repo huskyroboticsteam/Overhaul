@@ -27,8 +27,9 @@ ZedCamNode::ZedCamNode() : Node("zed_cam_node")
     publisher_odom_ = create_publisher<nav_msgs::msg::Odometry>("/odom/zed", 10);
     publisher_depth_map_left_ = create_publisher<sensor_msgs::msg::Image>("/depth/zed/left", 10);
     publisher_depth_map_right_ = create_publisher<sensor_msgs::msg::Image>("/depth/zed/right", 10);
-    publisher_point_cloud_left = create_publisher<sensor_msgs::msg::PointCloud2>("/point_cloud/zed/left", 10);
-    publisher_point_cloud_right = create_publisher<sensor_msgs::msg::PointCloud2>("/point_cloud/zed/right", 10);
+    publisher_point_cloud_left_ = create_publisher<sensor_msgs::msg::PointCloud2>("/point_cloud/zed/left", 10);
+    publisher_point_cloud_right_ = create_publisher<sensor_msgs::msg::PointCloud2>("/point_cloud/zed/right", 10);
+    publisher_object_detection_ = create_publisher<vision_msgs::msg::Detection2d>("/object_detection/zed", 10);
     timer_depth_publisher_ = create_wall_timer(
         1000ms / init_params_.camera_fps,
         std::bind(&ZedCamNode::depth_publisher_callback, this));
@@ -41,6 +42,9 @@ ZedCamNode::ZedCamNode() : Node("zed_cam_node")
     timer_odom_publisher_ = create_wall_timer(
         1000ms / init_params_.camera_fps,      // can also be 1000ms / 80
         std::bind(&ZedCamNode::odom_publisher_callback, this));
+    timer_detection_publisher_ = create_wall_timer(
+        1000ms / init_params_.camera_fps,
+        std::bind(&ZedCamNode::object_publisher_callback, this));
     service_start_object_detection_ = create_service<std_srvs::srv::Empty>(
         "/zed_cam/start_object_detection",
         std::bind(&ZedCamNode::start_object_detection, this, std::placeholders::_1, std::placeholders::_2));
