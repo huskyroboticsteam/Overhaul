@@ -16,6 +16,8 @@ class Controller : public rclcpp::Node {
 public:
   Controller();
 
+  void handlePowerUpdate(const std_msgs::msg::Float32::SharedPtr msg, std::string joint) const;
+
 private:
   std::unordered_set<rclcpp::SubscriptionBase::SharedPtr> joint_subs_;
   void createPowerSubscriber(std::string joint);
@@ -24,6 +26,4 @@ private:
   // std::unordered_map<frozen::string, rclcpp::PublisherBase::SharedPtr> motor_pub_map_;
   std::unordered_map<std::string, rclcpp::PublisherBase::SharedPtr> motor_pub_map_;
   void createMotorPowerPublisher(std::string motor);
-
-  void handlePowerUpdate(const std_msgs::msg::Float32::SharedPtr msg, std::string joint) const;
 };

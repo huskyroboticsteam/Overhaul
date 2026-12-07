@@ -22,6 +22,8 @@ static const std::unordered_map<std::string, CANDevice_t> boardDeviceMap = {
   {"shoulder", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_SHOULDER}},
   {"elbow", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_ELBOW}},
   {"forearm", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_FOREARM}},
+  {"wristLeft", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_WRIST_LEFT}},
+  {"wristRight", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_WRIST_RIGHT}},
   {"hand", CANDevice_t{0, 1, 0, CAN_UUID_HAND}},
 };
 

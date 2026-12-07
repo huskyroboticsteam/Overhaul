@@ -8,13 +8,13 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
-find_package(can REQUIRED)
-find_package(rcl_interfaces REQUIRED)
 find_package(rclpy REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
 
 add_executable(Rover src/Rover.cpp)
 add_executable(Controller src/Controller.cpp)
+add_executable(DiffWristController src/DiffWristController.cpp)
 add_executable(Drive src/Drive.cpp)
 
 target_include_directories(Rover PUBLIC
@@ -25,47 +25,43 @@ target_include_directories(Controller PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
 
+target_include_directories(DiffWristController PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
+
 target_include_directories(Drive PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
 
-target_compile_features(Rover PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
-ament_target_dependencies(
-  Rover
+target_compile_features(Rover INTERFACE c_std_99 cxx_std_17)  # Require C99 and C++17
+target_compile_features(Controller INTERFACE c_std_99 cxx_std_17)  # Require C99 and C++17
+target_compile_features(DiffWristController INTERFACE c_std_99 cxx_std_17)  # Require C99 and C++17
+target_compile_features(Drive INTERFACE c_std_99 cxx_std_17)  # Require C99 and C++17
+
+ament_target_dependencies(Rover
   rclcpp
-  rcl_interfaces
-  geometry_msgs
 )
 
-target_compile_features(Controller PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
-ament_target_dependencies(
-  Controller
+ament_target_dependencies(Controller
   rclcpp
-  rcl_interfaces
-  geometry_msgs
+  std_msgs
 )
-# target_link_libraries(Controller can::can)
 
-target_compile_features(Drive PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
-ament_target_dependencies(
-  Drive
+ament_target_dependencies(DiffWristController
   rclcpp
-  rcl_interfaces
+  std_msgs
+)
+
+ament_target_dependencies(Drive
+  rclcpp
   geometry_msgs
 )
 
 install(TARGETS
   Rover
-  DESTINATION lib/${PROJECT_NAME}
-)
-
-install(TARGETS
-  Drive
-  DESTINATION lib/${PROJECT_NAME}
-)
-
-install(TARGETS
   Controller
+  DiffWristController
+  Drive
   DESTINATION lib/${PROJECT_NAME}
 )
 

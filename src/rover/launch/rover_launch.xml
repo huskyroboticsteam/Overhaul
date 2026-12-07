@@ -4,6 +4,7 @@
         <param name="peripheral" value="launch" />
     </node>
     <node pkg="rover" exec="Controller" />
+    <node pkg="rover" exec="DiffWristController" />
 
     <node pkg="can" exec="CANBoard" name="armBase">
         <param name="ID" value="armBase" />
