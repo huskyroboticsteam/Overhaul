@@ -27,13 +27,17 @@ MissionControlBridge::MissionControlBridge() : Node("mc_node"), server_() {
 
   // publishers
   this->joint_pub_map_.try_emplace("armBase",
-    this->create_publisher<std_msgs::msg::Float32>("joint/armBase/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/armBase/power", rclcpp::QoS(rclcpp::KeepAll())));
   this->joint_pub_map_.try_emplace("shoulder",
-    this->create_publisher<std_msgs::msg::Float32>("joint/shoulder/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/shoulder/power", rclcpp::QoS(rclcpp::KeepAll())));
   this->joint_pub_map_.try_emplace("elbow",
-    this->create_publisher<std_msgs::msg::Float32>("joint/elbow/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/elbow/power", rclcpp::QoS(rclcpp::KeepAll())));
   this->joint_pub_map_.try_emplace("forearm",
-    this->create_publisher<std_msgs::msg::Float32>("joint/forearm/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/forearm/power", rclcpp::QoS(rclcpp::KeepAll())));
+  this->joint_pub_map_.try_emplace("swerve_bl",
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/swerve_bl/power", rclcpp::QoS(rclcpp::KeepAll())));
+  this->joint_pub_map_.try_emplace("drive_bl",
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/drive_bl/power", rclcpp::QoS(rclcpp::KeepAll())));
   
   // define protocols
   this->addProtocol("jointPowerRequest",
@@ -55,7 +59,11 @@ void MissionControlBridge::tryConnect() {
   }
 }
 
-void MissionControlBridge::addProtocol(frozen::string type, const std::function<void(const nlohmann::json&)> handler, const std::function<bool(const nlohmann::json&)> validator) {
+void MissionControlBridge::addProtocol(
+    frozen::string type,
+    const std::function<void(const nlohmann::json&)> handler,
+    const std::function<bool(const nlohmann::json&)> validator
+  ) {
   this->handlerMap.try_emplace(type, handler);
   this->validatorMap.try_emplace(type, validator);
 }
@@ -104,10 +112,16 @@ void MissionControlBridge::handleJointPowerRequest(const nlohmann::json& j) cons
 
   auto it = this->joint_pub_map_.find(frozen::string(joint));
   if (it != this->joint_pub_map_.end()) {
+    mc::msg::JointPowerRequest msg;
+    std::string mode = j.value("mode", "velocity");
     double power = j.at("power");
-    auto msg = std_msgs::build<std_msgs::msg::Float32>().data(power);
+    msg.power = power;
+    msg.mode = (mode == "position")
+               ? mc::msg::JointPowerRequest::POSITION
+               : mc::msg::JointPowerRequest::VELOCITY;
+    
 
-    auto pub = std::dynamic_pointer_cast<rclcpp::Publisher<std_msgs::msg::Float32>>(it->second);
+    auto pub = std::dynamic_pointer_cast<rclcpp::Publisher<mc::msg::JointPowerRequest>>(it->second);
     pub->publish(msg);
   } else {
     RCLCPP_WARN(this->get_logger(), "No publisher for joint: %s", joint.c_str());

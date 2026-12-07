@@ -20,7 +20,6 @@ find_package(rosidl_default_generators REQUIRED)
 # Create custom .msg/.srv into usable interfaces
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/DriveRequest.msg"
-  "msg/JointPowerRequest.msg"
 
   DEPENDENCIES geometry_msgs
 )

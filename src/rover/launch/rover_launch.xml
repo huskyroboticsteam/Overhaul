@@ -20,6 +20,13 @@
     <node pkg="can" exec="CANBoard" name="hand">
         <param name="ID" value="hand" />
     </node>
+    <node pkg="can" exec="CANBoard" name="drive_bl">
+        <param name="ID" value="drive_bl" />
+    </node>
+    <node pkg="can" exec="CANBoard" name="swerve_bl">
+        <param name="ID" value="swerve_bl" />
+        <param name="control" value=0x3 />
+    </node>
 
     <!-- <node pkg="rover" exec="Drive" name="drive"> -->
 

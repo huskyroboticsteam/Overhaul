@@ -8,7 +8,15 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 
+# messages
+find_package(rosidl_default_generators REQUIRED)
+
+
 add_library(${PROJECT_NAME} src/json.cpp)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/PowerRequest.msg"
+)
 
 target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -39,4 +47,5 @@ if(BUILD_TESTING)
 endif()
 
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
+ament_export_dependencies(rosidl_default_runtime)
 ament_package()

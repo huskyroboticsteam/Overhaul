@@ -9,6 +9,10 @@ extern "C" {
 
 #include <rclcpp/rclcpp.hpp>
 
+// Keeping these IDs here because they are not defined in CAN26
+#define CAN_UUID_BLDC_BACK_DRIVE_LEFT    ((CANDeviceUUID_t)0x30)
+#define CAN_UUID_BLDC_BACK_SWERVE_LEFT   ((CANDeviceUUID_t)0x31)
+
 /**
  * @namespace can
  * @brief Utilities for interacting with CAN devices.
@@ -18,11 +22,13 @@ namespace can {
 static const CANDevice_t JETSON_DEVICE = {0, 0, 0, CAN_UUID_JETSON};
 
 static const std::unordered_map<std::string, CANDevice_t> boardDeviceMap = {
-  {"armBase", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_BASE}},
-  {"shoulder", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_SHOULDER}},
-  {"elbow", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_ELBOW}},
-  {"forearm", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_FOREARM}},
-  {"hand", CANDevice_t{0, 1, 0, CAN_UUID_HAND}},
+  {"armBase",   CANDevice_t{0, 1, 0, CAN_UUID_BLDC_BASE}},
+  {"shoulder",  CANDevice_t{0, 1, 0, CAN_UUID_BLDC_SHOULDER}},
+  {"elbow",     CANDevice_t{0, 1, 0, CAN_UUID_BLDC_ELBOW}},
+  {"forearm",   CANDevice_t{0, 1, 0, CAN_UUID_BLDC_FOREARM}},
+  {"hand",      CANDevice_t{0, 1, 0, CAN_UUID_HAND}},
+  {"drive_bl",  CANDevice_t{0, 1, 0, CAN_UUID_BLDC_BACK_DRIVE_LEFT}},  // TO-DO should peripheral be 1?
+  {"swerve_bl", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_BACK_SWERVE_LEFT}},
 };
 
 static const std::unordered_map<CANDeviceUUID_t, float> deviceVelocityMap = {
