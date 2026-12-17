@@ -22,11 +22,13 @@ namespace can {
 static const CANDevice_t JETSON_DEVICE = {0, 0, 0, CAN_UUID_JETSON};
 
 static const std::unordered_map<std::string, CANDevice_t> boardDeviceMap = {
-  {"armBase",   CANDevice_t{0, 1, 0, CAN_UUID_BLDC_BASE}},
-  {"shoulder",  CANDevice_t{0, 1, 0, CAN_UUID_BLDC_SHOULDER}},
-  {"elbow",     CANDevice_t{0, 1, 0, CAN_UUID_BLDC_ELBOW}},
-  {"forearm",   CANDevice_t{0, 1, 0, CAN_UUID_BLDC_FOREARM}},
-  {"hand",      CANDevice_t{0, 1, 0, CAN_UUID_HAND}},
+  {"armBase", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_BASE}},
+  {"shoulder", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_SHOULDER}},
+  {"elbow", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_ELBOW}},
+  {"forearm", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_FOREARM}},
+  {"wristLeft", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_WRIST_LEFT}},
+  {"wristRight", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_WRIST_RIGHT}},
+  {"hand", CANDevice_t{0, 1, 0, CAN_UUID_HAND}},
   {"drive_bl",  CANDevice_t{0, 1, 0, CAN_UUID_BLDC_BACK_DRIVE_LEFT}},  // TO-DO should peripheral be 1?
   {"swerve_bl", CANDevice_t{0, 1, 0, CAN_UUID_BLDC_BACK_SWERVE_LEFT}},
 };

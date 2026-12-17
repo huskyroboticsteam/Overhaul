@@ -18,6 +18,8 @@ class Controller : public rclcpp::Node {
 public:
   Controller();
 
+  void handlePowerUpdate(const std_msgs::msg::Float32::SharedPtr msg, std::string joint) const;
+
 private:
   std::unordered_set<rclcpp::SubscriptionBase::SharedPtr> joint_subs_;
   void createPowerSubscriber(std::string joint);

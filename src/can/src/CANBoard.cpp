@@ -2,7 +2,7 @@
 
 namespace can {
 
-CANBoard::CANBoard() : Node("CANBoard"), input_vel_(0.0f) {
+CANBoard::CANBoard() : Node("CAN_board_node"), input_vel_(0.0f) {
   auto id_desc = rcl_interfaces::msg::ParameterDescriptor{};
   id_desc.description = "Specifies the name/ID of the CANBoard";
   this->declare_parameter("ID", "", id_desc);

@@ -1,6 +1,6 @@
 #include "../include/rover/Controller.h"
 
-Controller::Controller() : Node("controller") {
+Controller::Controller() : Node("controller_node") {
   // Move to some sort of constants file
   static const std::array<std::string, 6> joints = {"armBase", "shoulder", "elbow", "forearm", "swerve_bl", "drive_bl"};
   std::for_each(joints.begin(), joints.end(),
