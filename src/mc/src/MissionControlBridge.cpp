@@ -4,6 +4,7 @@
 
 #include <rclcpp/rclcpp.hpp>
 #include <utils/json.h>
+#include <mc/msg/PowerRequest.hpp>
 
 namespace mc {
 
@@ -121,7 +122,7 @@ void MissionControlBridge::handleJointPowerRequest(const nlohmann::json& j) cons
                : mc::msg::JointPowerRequest::VELOCITY;
     
 
-    auto pub = std::dynamic_pointer_cast<rclcpp::Publisher<mc::msg::JointPowerRequest>>(it->second);
+    auto pub = std::dynamic_pointer_cast<rclcpp::Publisher<mc::msg::JointPowerRequest>(it->second);
     pub->publish(msg);
   } else {
     RCLCPP_WARN(this->get_logger(), "No publisher for joint: %s", joint.c_str());
