@@ -1,6 +1,7 @@
 #pragma once
 
 #include <std_msgs/msg/float32.hpp>
+#include <mc/msg/joint_power_request.hpp>
 
 #include <rclcpp/rclcpp.hpp>
 
@@ -19,6 +20,7 @@ public:
   Controller();
 
   void handlePowerUpdate(const std_msgs::msg::Float32::SharedPtr msg, std::string joint) const;
+  void handlePositionUpdate(const mc::msg::JointPowerRequest::SharedPtr msg, std::string joint) const;
 
 private:
   std::unordered_set<rclcpp::SubscriptionBase::SharedPtr> joint_subs_;
@@ -32,6 +34,4 @@ private:
 
   void createMotorPowerPublisher(std::string motor);
   void createMotorPositionPublisher(std::string motor);
-
-  void handlePositionUpdate(const std_msgs::msg::Float32::SharedPtr msg, std::string joint) const;
 };

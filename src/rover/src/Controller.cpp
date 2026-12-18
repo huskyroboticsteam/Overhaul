@@ -1,11 +1,14 @@
 #include "../include/rover/Controller.h"
-#include <mc/msg/joint_power_request.hpp>
 
 using namespace mc;
 
 Controller::Controller() : Node("controller_node") {
   // Move to some sort of constants file
+
+  // For good code quality this portion of the code honestly could be exported to be some sort of xml we parse on 
+  // init, or part of the ros launch script however were going to do it like tihs for now
   static const std::array<std::string, 6> joints = {"armBase", "shoulder", "elbow", "forearm", "swerve_bl", "drive_bl"};
+  static const std::array<std::string, 1> positional_joints = {"swerve_bl"};
   std::for_each(joints.begin(), joints.end(),
     [&](const auto& joint){ createPowerSubscriber(joint); }
   );
@@ -24,8 +27,8 @@ Controller::Controller() : Node("controller_node") {
 
 void Controller::createPowerSubscriber(std::string joint) {
   // Need to cast to function to make ROS happy...
-  std::function<void(mc::msg::JointPowerRequest::SharedPtr)> callback = std::bind(
-    &Controller::handlePowerUpdate, std::placeholders::_1, joint, this
+  std::function<void(std_msgs::msg::Float32::SharedPtr)> callback = std::bind(
+    &Controller::handlePowerUpdate, this, std::placeholders::_1, joint
   );
 
   this->joint_subs_.emplace(this->create_subscription<std_msgs::msg::Float32>(
@@ -33,15 +36,17 @@ void Controller::createPowerSubscriber(std::string joint) {
   ));
 }
 
-// Change this to create joint subscriber, it should instead just subscribe to both join pos and vel automatically
-// leave power udpate same cause like it works
+// For the time being joint power request will come throught the positional subcriber
+// It does make sense for both types to be supported with a mode however having the power
+// topic that consist of purely a "float" in conjuctino with power request doesn't 
+// TODO remove float version
 void Controller::createPositionSubscriber(std::string joint) {
   // Need to cast to function to make ROS happy...
-  std::function<void(mc::msg::power_request::SharedPtr)> callback = std::bind(
-    &Controller::handlePositionUpdate, std::placeholders::_1, joint, this
+  std::function<void(mc::msg::JointPowerRequest::SharedPtr)> callback = std::bind(
+    &Controller::handlePositionUpdate, this, std::placeholders::_1, joint
   );
 
-  this->joint_subs_.emplace(this->create_subscription<std_msgs::msg::Float32>(
+  this->joint_subs_.emplace(this->create_subscription<mc::msg::JointPowerRequest>(
     "/joint/" + joint + "/position", rclcpp::QoS(rclcpp::KeepAll()), callback
   ));
 }
@@ -82,17 +87,28 @@ void Controller::handlePowerUpdate(const std_msgs::msg::Float32::SharedPtr msg, 
   }
 }
 
-void Controller::handlePositionUpdate(const std_msgs::msg::Float32::SharedPtr msg, std::string joint) const {
+void Controller::handlePositionUpdate(const mc::msg::JointPowerRequest::SharedPtr msg, std::string joint) const {
   if (auto it = jointMotorMap.find(joint); it != jointMotorMap.end()) {
     std::string motor = it->second;
 
-    auto pub_it = this->motor_pos_pub_map_.find(motor);
-    if (pub_it != this->motor_pos_pub_map_.end()) {
+    // 0 -> velocity control
+    // 1 -> positional control
+    uint8_t mode = msg->mode;
+    float_t power = msg->power;
+
+    const std::unordered_map<std::string, rclcpp::PublisherBase::SharedPtr>& map = 
+      mode == 0 ? this->motor_pow_pub_map_ : this->motor_pow_pub_map_;
+
+    auto pub_it = map.find(motor);
+    if (pub_it != map.end()) {
       auto pub = std::dynamic_pointer_cast<rclcpp::Publisher<std_msgs::msg::Float32>>(pub_it->second);
-      pub->publish(*msg);
+      std_msgs::msg::Float32 new_msg;
+      new_msg.data = power;
+      pub->publish(new_msg);
     } else {
       RCLCPP_WARN(this->get_logger(), "No publisher for motor %s!", motor.c_str());
     }
+
   } else {
     RCLCPP_WARN(this->get_logger(), "No defined control for joint %s!", joint.c_str());
   }
