@@ -1,4 +1,7 @@
 #include "../include/rover/Controller.h"
+#include <mc/msg/joint_power_request.hpp>
+
+using namespace mc;
 
 Controller::Controller() : Node("controller_node") {
   // Move to some sort of constants file
@@ -22,7 +25,7 @@ Controller::Controller() : Node("controller_node") {
 void Controller::createPowerSubscriber(std::string joint) {
   // Need to cast to function to make ROS happy...
   std::function<void(mc::msg::JointPowerRequest::SharedPtr)> callback = std::bind(
-    &Controller::handlePowerUpdate, this, std::placeholders::_1, joint
+    &Controller::handlePowerUpdate, std::placeholders::_1, joint, this
   );
 
   this->joint_subs_.emplace(this->create_subscription<std_msgs::msg::Float32>(
@@ -30,10 +33,12 @@ void Controller::createPowerSubscriber(std::string joint) {
   ));
 }
 
+// Change this to create joint subscriber, it should instead just subscribe to both join pos and vel automatically
+// leave power udpate same cause like it works
 void Controller::createPositionSubscriber(std::string joint) {
   // Need to cast to function to make ROS happy...
-  std::function<void(mc::msg::JointPowerRequest::SharedPtr)> callback = std::bind(
-    &Controller::handlePositionUpdate, this, std::placeholders::_1, joint
+  std::function<void(mc::msg::power_request::SharedPtr)> callback = std::bind(
+    &Controller::handlePositionUpdate, std::placeholders::_1, joint, this
   );
 
   this->joint_subs_.emplace(this->create_subscription<std_msgs::msg::Float32>(
@@ -92,6 +97,8 @@ void Controller::handlePositionUpdate(const std_msgs::msg::Float32::SharedPtr ms
     RCLCPP_WARN(this->get_logger(), "No defined control for joint %s!", joint.c_str());
   }
 }
+
+
 
 int main(int argc, char** argv) {
   rclcpp::init(argc, argv);

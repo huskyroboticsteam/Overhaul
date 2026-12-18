@@ -1,10 +1,12 @@
 #include "../include/mc/MissionControlBridge.h"
 
 #include <can/msg/can_device.hpp>
+#include <mc/msg/joint_power_request.hpp>
 
 #include <rclcpp/rclcpp.hpp>
 #include <utils/json.h>
-#include <mc/msg/PowerRequest.hpp>
+
+using namespace rclcpp;
 
 namespace mc {
 
@@ -28,17 +30,17 @@ MissionControlBridge::MissionControlBridge() : Node("mc_node"), server_() {
 
   // publishers
   this->joint_pub_map_.try_emplace("armBase",
-    this->create_publisher<mc::msg::JointPowerRequest>("joint/armBase/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/armBase/power", QoS(KeepAll())));
   this->joint_pub_map_.try_emplace("shoulder",
-    this->create_publisher<mc::msg::JointPowerRequest>("joint/shoulder/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/shoulder/power", QoS(KeepAll())));
   this->joint_pub_map_.try_emplace("elbow",
-    this->create_publisher<mc::msg::JointPowerRequest>("joint/elbow/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/elbow/power", QoS(KeepAll())));
   this->joint_pub_map_.try_emplace("forearm",
-    this->create_publisher<std_msgs::msg::Float32>("joint/forearm/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<std_msgs::msg::Float32>("joint/forearm/power", QoS(KeepAll())));
   this->joint_pub_map_.try_emplace("wristPitch",
-    this->create_publisher<std_msgs::msg::Float32>("joint/wristPitch/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<std_msgs::msg::Float32>("joint/wristPitch/power", QoS(KeepAll())));
   this->joint_pub_map_.try_emplace("wristRoll",
-    this->create_publisher<std_msgs::msg::Float32>("joint/wristRoll/power", rclcpp::QoS(rclcpp::KeepAll())));
+    this->create_publisher<std_msgs::msg::Float32>("joint/wristRoll/power", QoS(KeepAll())));
   
   // define protocols
   this->addProtocol("jointPowerRequest",
@@ -122,7 +124,7 @@ void MissionControlBridge::handleJointPowerRequest(const nlohmann::json& j) cons
                : mc::msg::JointPowerRequest::VELOCITY;
     
 
-    auto pub = std::dynamic_pointer_cast<rclcpp::Publisher<mc::msg::JointPowerRequest>(it->second);
+    Publisher<mc::msg::JointPowerRequest>::SharedPtr pub = std::dynamic_pointer_cast<Publisher<mc::msg::JointPowerRequest>>(it->second);
     pub->publish(msg);
   } else {
     RCLCPP_WARN(this->get_logger(), "No publisher for joint: %s", joint.c_str());
@@ -132,23 +134,23 @@ void MissionControlBridge::handleJointPowerRequest(const nlohmann::json& j) cons
 }  // namespace mc
 
 int main(int argc, char** argv) {
-  rclcpp::init(argc, argv);
+  init(argc, argv);
 
-  rclcpp::executors::SingleThreadedExecutor executor;
+  executors::SingleThreadedExecutor executor;
   auto node = std::make_shared<mc::MissionControlBridge>();
   executor.add_node(node);
 
   std::thread thread = std::thread([node]() {
-    while (rclcpp::ok()) {
+    while (ok()) {
       node->tryConnect();
     }
   });
 
-  while (rclcpp::ok()) {
+  while (ok()) {
     executor.spin();
   }
 
-  rclcpp::shutdown();
+  shutdown();
   thread.join();
 
   return 0;

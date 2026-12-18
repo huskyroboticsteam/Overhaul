@@ -11,6 +11,7 @@ find_package(rclcpp REQUIRED)
 find_package(rclpy REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(mc REQUIRED)
 
 add_executable(Rover src/Rover.cpp)
 add_executable(Controller src/Controller.cpp)
@@ -45,6 +46,7 @@ ament_target_dependencies(Rover
 ament_target_dependencies(Controller
   rclcpp
   std_msgs
+  mc
 )
 
 ament_target_dependencies(DiffWristController

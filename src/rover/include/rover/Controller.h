@@ -33,6 +33,5 @@ private:
   void createMotorPowerPublisher(std::string motor);
   void createMotorPositionPublisher(std::string motor);
 
-  void handlePowerUpdate(const std_msgs::msg::Float32::SharedPtr msg, std::string joint) const;
   void handlePositionUpdate(const std_msgs::msg::Float32::SharedPtr msg, std::string joint) const;
 };

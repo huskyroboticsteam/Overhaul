@@ -14,6 +14,7 @@
   <depend>rclpy</depend>
   <depend>geometry_msgs</depend>
   <depend>utils</depend>
+  <depend>mc</depend>
 
   <exec_depend>python3-pynput</exec_depend>
   <exec_depend>std_msgs</exec_depend>
