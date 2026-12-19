@@ -55,5 +55,6 @@ can::msg::CANPacket can2ros_packet(CANPacket_t packet);
 CANPacket_t ros2can_packet(can::msg::CANPacket packet);
 
 can::msg::CANPacket createMotorVelocityPacket(CANDevice_t device, float vel);
+can::msg::CANPacket createMotorPositionPacket(CANDevice_t device, float vel);
 
 }  // namespace can

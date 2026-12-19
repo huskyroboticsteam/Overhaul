@@ -71,25 +71,14 @@ void CANBoard::setPower(const std_msgs::msg::Float32::SharedPtr msg) {
   }
 }
 
+// In theory as soon as we enter positional control there is no idle
 void CANBoard::setPosition(const std_msgs::msg::Float32::SharedPtr msg) {
-  if (msg->data != 0.0f) {
-    auto it = can::deviceVelocityMap.find(this->can_device_.deviceUUID);
-    if (it == can::deviceVelocityMap.end()) {
-      RCLCPP_WARN(this->get_logger(), "No velocity map for board %s! Ignoring..", this->id_.c_str());
-      return;
-    }
-
-    this->setVelocity(msg->data * it->second);
-  } else {
-    this->setState(BLDC_AXIS_IDLE);
-
-    can::msg::CANPacket p = createMotorVelocityPacket(
-      this->can_device_, 0.0f
+    this->setInputMode(BLDC_POSITION_CONTROL, BLDC_VEL_RAMP_INPUT);
+    can::msg::CANPacket p = createMotorPositionPacket(
+      this->can_device_, msg->data
     );
 
     this->can_pub_->publish(p);
-    this->setVelocity(0.0f);
-  }
 }
 
 void CANBoard::setState(uint32_t state) {
@@ -103,6 +92,7 @@ void CANBoard::setVelocity(float velocity) {
 }
 
 void CANBoard::sendVelocity() {
+  // Is there watchdog on the velocity setting here? why do we need to spam set input mode
   this->setInputMode(BLDC_VELOCITY_CONTROL, BLDC_VEL_RAMP_INPUT);
   std::unique_lock lock(this->mutex_, std::defer_lock);
   if (lock.try_lock()) {

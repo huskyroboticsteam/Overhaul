@@ -8,6 +8,7 @@ namespace can {
 
 constexpr uint16_t VEL = 0x1;
 constexpr uint16_t POS = 0x2;
+constexpr uint16_t POSVEL = 0x3;
 
 class CANBoard : public rclcpp::Node {
 public:

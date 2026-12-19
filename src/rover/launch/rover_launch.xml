@@ -26,7 +26,7 @@
     </node>
     <node pkg="can" exec="CANBoard" name="swerve_bl">
         <param name="ID" value="swerve_bl" />
-        <param name="control" value=0x3 />
+        <param name="control_scheme" value="3" />
     </node>
 
     <!-- <node pkg="rover" exec="Drive" name="drive"> -->

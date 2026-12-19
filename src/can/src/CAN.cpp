@@ -104,4 +104,10 @@ can::msg::CANPacket createMotorVelocityPacket(CANDevice_t device, float vel) {
   return can2ros_packet(packet);
 }
 
+can::msg::CANPacket createMotorPositionPacket(CANDevice_t device, float position) {
+  CANPacket_t packet = CANMotorPacket_BLDC_SetInputPosition(can::JETSON_DEVICE, device, position, 0.0f);
+
+  return can2ros_packet(packet);
+}
+
 }  // namespace can
