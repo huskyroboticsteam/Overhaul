@@ -2,7 +2,7 @@
 
 namespace can {
 
-CANBoard::CANBoard() : Node("CAN_board_node"), input_vel_(0.0f) {
+CANBoard::CANBoard() : Node("CAN_board_node"), curr_mode_(1), input_vel_(0.0f) {
   auto id_desc = rcl_interfaces::msg::ParameterDescriptor{};
   id_desc.description = "Specifies the name/ID of the CANBoard";
   this->declare_parameter("ID", "", id_desc);
@@ -21,7 +21,7 @@ CANBoard::CANBoard() : Node("CAN_board_node"), input_vel_(0.0f) {
     std::__throw_runtime_error(("No device associated with " + this->id_ + "!").c_str());
   }
 
-  this->timer_ = this->create_wall_timer(std::chrono::milliseconds(333), std::bind(&CANBoard::sendVelocity, this));
+  this->timer_ = this->create_wall_timer(std::chrono::milliseconds(333), std::bind(&CANBoard::controllerPeriodicUpdate, this));
 
   if (this->control_ & VEL) {
     this->power_sub_ = this->create_subscription<std_msgs::msg::Float32>(
@@ -75,10 +75,17 @@ void CANBoard::setPower(const std_msgs::msg::Float32::SharedPtr msg) {
 
 // In theory as soon as we enter positional control there is no idle
 void CANBoard::setPosition(const std_msgs::msg::Float32::SharedPtr msg) {
+    std::unique_lock lock(this->mutex_);
+
+    float_t position = msg->data;
+
     this->curr_mode_ = 0x2;
+    this->input_vel_ = position;
+
     this->setInputMode(BLDC_POSITION_CONTROL, BLDC_VEL_RAMP_INPUT);
+
     can::msg::CANPacket p = createMotorPositionPacket(
-      this->can_device_, msg->data
+      this->can_device_, position
     );
 
     this->can_pub_->publish(p);
@@ -94,22 +101,26 @@ void CANBoard::setVelocity(float velocity) {
   this->input_vel_ = velocity;
 }
 
-void CANBoard::sendVelocity() {
+void CANBoard::controllerPeriodicUpdate() {
   // Is there watchdog on the velocity setting here? why do we need to spam set input mode
   // If we are in position control don't set velcoity
-  if (this->curr_mode_ != 0x2) {
-    this->setInputMode(BLDC_VELOCITY_CONTROL, BLDC_VEL_RAMP_INPUT);
-    std::unique_lock lock(this->mutex_, std::defer_lock);
-    if (lock.try_lock()) {
-      if (this->input_vel_ != 0.0f) {
-        this->setState(BLDC_AXIS_CLOSED_LOOP_CONTROL);
+  std::unique_lock lock(this->mutex_, std::defer_lock);
 
-        can::msg::CANPacket packet = createMotorVelocityPacket(
-          this->can_device_, this->input_vel_
-        );
+  if (lock.try_lock()) {
 
-        this->can_pub_->publish(packet);
-      }
+    if (this->curr_mode_ == 0x1) {
+      this->setInputMode(BLDC_VELOCITY_CONTROL, BLDC_VEL_RAMP_INPUT);
+    } else if (this->curr_mode_ == 0x1) {
+      this->setInputMode(BLDC_POSITION_CONTROL, BLDC_VEL_RAMP_INPUT);
+    }
+    if (this->input_vel_ != 0.0f) {
+      this->setState(BLDC_AXIS_CLOSED_LOOP_CONTROL);
+
+      can::msg::CANPacket packet = createMotorVelocityPacket(
+        this->can_device_, this->input_vel_
+      );
+
+      this->can_pub_->publish(packet);
     }
   }
 }

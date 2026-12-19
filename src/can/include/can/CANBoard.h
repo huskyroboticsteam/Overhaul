@@ -39,7 +39,7 @@ private:
 
   void setState(uint32_t state);
 
-  void sendVelocity();
+  void controllerPeriodicUpdate();
 };
 
 } // namespace can
