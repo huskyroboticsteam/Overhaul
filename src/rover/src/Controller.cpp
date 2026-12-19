@@ -98,11 +98,9 @@ void Controller::handlePositionUpdate(const mc::msg::JointPowerRequest::SharedPt
 
     const std::unordered_map<std::string, rclcpp::PublisherBase::SharedPtr>& map = 
       mode == 2 ? this->motor_pos_pub_map_ : this->motor_pow_pub_map_;
-    RCLCPP_INFO(this->get_logger(), "sending %d!", mode);
 
     auto pub_it = map.find(motor);
     if (pub_it != map.end()) {
-      RCLCPP_INFO(this->get_logger(), "sending for sure %d!", mode);
       auto pub = std::dynamic_pointer_cast<rclcpp::Publisher<std_msgs::msg::Float32>>(pub_it->second);
       std_msgs::msg::Float32 new_msg;
       new_msg.data = power;

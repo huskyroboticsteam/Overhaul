@@ -8,7 +8,6 @@ namespace can {
 
 constexpr uint16_t VEL = 0x1;
 constexpr uint16_t POS = 0x2;
-constexpr uint16_t POSVEL = 0x3;
 
 class CANBoard : public rclcpp::Node {
 public:
@@ -19,6 +18,7 @@ private:
   u_int16_t control_;
   CANDevice_t can_device_;
   can::msg::CANDevice ros_device_;
+  u_int16_t curr_mode_;                 // Defined whether in vel or pos control currently
 
   std::mutex mutex_;
   float input_vel_;

@@ -51,6 +51,8 @@ void CANBoard::setInputMode(uint16_t control_type, uint16_t input_type) {
 }
 
 void CANBoard::setPower(const std_msgs::msg::Float32::SharedPtr msg) {
+  // change mode first
+  this->curr_mode_ = 0x1;
   if (msg->data != 0.0f) {
     auto it = can::deviceVelocityMap.find(this->can_device_.deviceUUID);
     if (it == can::deviceVelocityMap.end()) {
@@ -73,6 +75,7 @@ void CANBoard::setPower(const std_msgs::msg::Float32::SharedPtr msg) {
 
 // In theory as soon as we enter positional control there is no idle
 void CANBoard::setPosition(const std_msgs::msg::Float32::SharedPtr msg) {
+    this->curr_mode_ = 0x2;
     this->setInputMode(BLDC_POSITION_CONTROL, BLDC_VEL_RAMP_INPUT);
     can::msg::CANPacket p = createMotorPositionPacket(
       this->can_device_, msg->data
@@ -93,17 +96,20 @@ void CANBoard::setVelocity(float velocity) {
 
 void CANBoard::sendVelocity() {
   // Is there watchdog on the velocity setting here? why do we need to spam set input mode
-  this->setInputMode(BLDC_VELOCITY_CONTROL, BLDC_VEL_RAMP_INPUT);
-  std::unique_lock lock(this->mutex_, std::defer_lock);
-  if (lock.try_lock()) {
-    if (this->input_vel_ != 0.0f) {
-      this->setState(BLDC_AXIS_CLOSED_LOOP_CONTROL);
+  // If we are in position control don't set velcoity
+  if (this->curr_mode_ != 0x2) {
+    this->setInputMode(BLDC_VELOCITY_CONTROL, BLDC_VEL_RAMP_INPUT);
+    std::unique_lock lock(this->mutex_, std::defer_lock);
+    if (lock.try_lock()) {
+      if (this->input_vel_ != 0.0f) {
+        this->setState(BLDC_AXIS_CLOSED_LOOP_CONTROL);
 
-      can::msg::CANPacket packet = createMotorVelocityPacket(
-        this->can_device_, this->input_vel_
-      );
+        can::msg::CANPacket packet = createMotorVelocityPacket(
+          this->can_device_, this->input_vel_
+        );
 
-      this->can_pub_->publish(packet);
+        this->can_pub_->publish(packet);
+      }
     }
   }
 }
