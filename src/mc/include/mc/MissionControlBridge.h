@@ -1,7 +1,7 @@
 #pragma once
 
 #include <std_msgs/msg/float32.hpp>
-#include <mc/msg/power_request.hpp>
+#include <mc/msg/joint_power_request.hpp>
 
 #include <frozen/string.h>
 #include <nlohmann/json.hpp>
