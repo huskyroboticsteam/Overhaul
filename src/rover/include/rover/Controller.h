@@ -12,7 +12,13 @@ const auto jointMotorMap = std::unordered_map<std::string, std::string>({
   {"forearm", "forearm"},
   {"hand", "hand"},
   {"swerve_bl", "swerve_bl"},
+  {"swerve_br", "swerve_br"},
+  {"swerve_fl", "swerve_fl"},
+  {"swerve_fr", "swerve_fr"},
   {"drive_bl", "drive_bl"},
+  {"drive_br", "drive_br"},
+  {"drive_fl", "drive_fl"},
+  {"drive_fr", "drive_fr"},
 });
 
 class Controller : public rclcpp::Node {

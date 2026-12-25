@@ -7,13 +7,28 @@ Controller::Controller() : Node("controller_node") {
 
   // For good code quality this portion of the code honestly could be exported to be some sort of xml we parse on 
   // init, or part of the ros launch script however were going to do it like tihs for now
-  static const std::array<std::string, 6> joints = {"armBase", "shoulder", "elbow", "forearm", "swerve_bl", "drive_bl"};
+  static const std::array<std::string, 12> joints = {"armBase", 
+                                                    "shoulder", 
+                                                    "elbow", 
+                                                    "forearm", 
+                                                    "swerve_bl", 
+                                                    "drive_bl",
+                                                    "swerve_br", 
+                                                    "drive_br",
+                                                    "swerve_fl", 
+                                                    "drive_fl",
+                                                    "swerve_fr", 
+                                                    "drive_fr"};
+
   static const std::array<std::string, 1> positional_joints = {"swerve_bl"};
   std::for_each(joints.begin(), joints.end(),
     [&](const auto& joint){ createPowerSubscriber(joint); }
   );
 
   this->createPositionSubscriber("swerve_bl");
+  this->createPositionSubscriber("swerve_br");
+  this->createPositionSubscriber("swerve_fl");
+  this->createPositionSubscriber("swerve_fr");
 
   // Create motor power publishers
   std::for_each(jointMotorMap.begin(), jointMotorMap.end(),
@@ -23,6 +38,9 @@ Controller::Controller() : Node("controller_node") {
   );
 
   this->createMotorPositionPublisher("swerve_bl");
+  this->createMotorPositionPublisher("swerve_br");
+  this->createMotorPositionPublisher("swerve_fl");
+  this->createMotorPositionPublisher("swerve_fr");
 }
 
 void Controller::createPowerSubscriber(std::string joint) {
