@@ -1,6 +1,8 @@
 #pragma once
 
 #include "./CAN.h"
+#include <string>
+#include <unordered_map>
 
 namespace can {
 
@@ -26,7 +28,9 @@ private:
   bool receivePacket(CANPacket_t& packet);
 
   rclcpp::TimerBase::SharedPtr timer_;
-  rclcpp::Publisher<can::msg::CANPacket>::SharedPtr publisher_;
+  // publishers, one for each CAN packet command ID
+  std::unordered_map<int, rclcpp::Publisher<can::msg::CANPacket>::SharedPtr> publishers_;
+
   std::string can_name_;
   int fd_;
 };

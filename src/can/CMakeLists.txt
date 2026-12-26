@@ -11,6 +11,7 @@ find_package(rclcpp REQUIRED)
 find_package(rcl_interfaces REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(yaml-cpp REQUIRED)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -40,6 +41,7 @@ ament_target_dependencies(
   rclcpp
   rcl_interfaces
   std_msgs
+  yaml-cpp
 )
 target_compile_features(can_lib PUBLIC c_std_99 cxx_std_17) # Require C99 and C++17
 
@@ -61,11 +63,13 @@ add_executable(CANSender
 #   $<INSTALL_INTERFACE:include>)
 
 target_link_libraries(CANBoard can_lib)
-target_link_libraries(CANReceiver can_lib)
+target_link_libraries(CANReceiver can_lib yaml-cpp)
 target_link_libraries(CANSender can_lib)
 
 # target_compile_features(CANReceiver PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
 # target_compile_features(CANSender PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
+
+target_compile_definitions(CANReceiver PRIVATE CAN26_DIR="${can26_SOURCE_DIR}")  # Expose CAN26 dir containing YAML schema
 
 install(TARGETS
   CANBoard
