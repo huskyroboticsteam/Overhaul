@@ -94,6 +94,7 @@ $(function(){ initResizable(false); });
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pro-attribs">Protected Attributes</a> &#124;
 <a href="classUnitreeLidarSDKNode-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">UnitreeLidarSDKNode Class Reference</div></div>
 </div><!--header-->
@@ -113,9 +114,11 @@ Collaboration diagram for UnitreeLidarSDKNode:</div>
 <div class="dyncontent">
 <div class="center"><img src="classUnitreeLidarSDKNode__coll__graph.png" border="0" usemap="#aUnitreeLidarSDKNode_coll__map" alt="Collaboration graph"/></div>
 <map name="aUnitreeLidarSDKNode_coll__map" id="aUnitreeLidarSDKNode_coll__map">
-<area shape="rect" title=" " alt="" coords="5,79,156,105"/>
-<area shape="rect" title=" " alt="" coords="34,5,127,31"/>
-<area shape="poly" title=" " alt="" coords="83,46,83,79,78,79,78,46"/>
+<area shape="rect" title=" " alt="" coords="56,109,206,135"/>
+<area shape="rect" title=" " alt="" coords="5,13,99,38"/>
+<area shape="poly" title=" " alt="" coords="74,49,123,107,118,110,70,52"/>
+<area shape="rect" href="classunilidar__sdk2_1_1UnitreeLidarReader.html" title="Unitree Lidar Reader." alt="" coords="122,5,296,46"/>
+<area shape="poly" title=" " alt="" coords="185,60,143,111,138,107,181,56"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -127,6 +130,75 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9e04ae4b7f046350135752a9220b511d" id="r_a9e04ae4b7f046350135752a9220b511d"><td class="memItemLeft" align="right" valign="top"><a id="a9e04ae4b7f046350135752a9220b511d" name="a9e04ae4b7f046350135752a9220b511d"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>timer_callback</b> ()</td></tr>
 <tr class="separator:a9e04ae4b7f046350135752a9220b511d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
+<tr class="memitem:a3cad4846b13dcd3c908c3785d9d30c22" id="r_a3cad4846b13dcd3c908c3785d9d30c22"><td class="memItemLeft" align="right" valign="top"><a id="a3cad4846b13dcd3c908c3785d9d30c22" name="a3cad4846b13dcd3c908c3785d9d30c22"></a>
+rclcpp::Publisher&lt; sensor_msgs::msg::PointCloud2 &gt;::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><b>pub_cloud_</b></td></tr>
+<tr class="separator:a3cad4846b13dcd3c908c3785d9d30c22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa19b3f9e6b7df993b715a7c53cea9ccc" id="r_aa19b3f9e6b7df993b715a7c53cea9ccc"><td class="memItemLeft" align="right" valign="top"><a id="aa19b3f9e6b7df993b715a7c53cea9ccc" name="aa19b3f9e6b7df993b715a7c53cea9ccc"></a>
+rclcpp::Publisher&lt; sensor_msgs::msg::Imu &gt;::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><b>pub_imu_</b></td></tr>
+<tr class="separator:aa19b3f9e6b7df993b715a7c53cea9ccc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6179ec85e85c9ca5b566ebacaf49523b" id="r_a6179ec85e85c9ca5b566ebacaf49523b"><td class="memItemLeft" align="right" valign="top"><a id="a6179ec85e85c9ca5b566ebacaf49523b" name="a6179ec85e85c9ca5b566ebacaf49523b"></a>
+rclcpp::TimerBase::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><b>timer_</b></td></tr>
+<tr class="separator:a6179ec85e85c9ca5b566ebacaf49523b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2293481bd32b2bf965c1e0e34330f7c1" id="r_a2293481bd32b2bf965c1e0e34330f7c1"><td class="memItemLeft" align="right" valign="top"><a id="a2293481bd32b2bf965c1e0e34330f7c1" name="a2293481bd32b2bf965c1e0e34330f7c1"></a>
+std::shared_ptr&lt; tf2_ros::TransformBroadcaster &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>broadcaster_</b></td></tr>
+<tr class="separator:a2293481bd32b2bf965c1e0e34330f7c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f3b7891e23466a9414c21feef30e63a" id="r_a2f3b7891e23466a9414c21feef30e63a"><td class="memItemLeft" align="right" valign="top"><a id="a2f3b7891e23466a9414c21feef30e63a" name="a2f3b7891e23466a9414c21feef30e63a"></a>
+<a class="el" href="classunilidar__sdk2_1_1UnitreeLidarReader.html">UnitreeLidarReader</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>lsdk_</b></td></tr>
+<tr class="separator:a2f3b7891e23466a9414c21feef30e63a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6736f7e934ada03c9f20caa9bda7023e" id="r_a6736f7e934ada03c9f20caa9bda7023e"><td class="memItemLeft" align="right" valign="top"><a id="a6736f7e934ada03c9f20caa9bda7023e" name="a6736f7e934ada03c9f20caa9bda7023e"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>work_mode_</b></td></tr>
+<tr class="separator:a6736f7e934ada03c9f20caa9bda7023e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b2c63610dfdcd5a9f249784328ec0bf" id="r_a8b2c63610dfdcd5a9f249784328ec0bf"><td class="memItemLeft" align="right" valign="top"><a id="a8b2c63610dfdcd5a9f249784328ec0bf" name="a8b2c63610dfdcd5a9f249784328ec0bf"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>initialize_type_</b></td></tr>
+<tr class="separator:a8b2c63610dfdcd5a9f249784328ec0bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8e16624b0eb70cc9f5156da213f729b" id="r_ab8e16624b0eb70cc9f5156da213f729b"><td class="memItemLeft" align="right" valign="top"><a id="ab8e16624b0eb70cc9f5156da213f729b" name="ab8e16624b0eb70cc9f5156da213f729b"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>local_port_</b></td></tr>
+<tr class="separator:ab8e16624b0eb70cc9f5156da213f729b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad63d68ffc554bd8c16c1de467546008c" id="r_ad63d68ffc554bd8c16c1de467546008c"><td class="memItemLeft" align="right" valign="top"><a id="ad63d68ffc554bd8c16c1de467546008c" name="ad63d68ffc554bd8c16c1de467546008c"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>local_ip_</b></td></tr>
+<tr class="separator:ad63d68ffc554bd8c16c1de467546008c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c73f53b1e72244029bd9a08cd850d77" id="r_a5c73f53b1e72244029bd9a08cd850d77"><td class="memItemLeft" align="right" valign="top"><a id="a5c73f53b1e72244029bd9a08cd850d77" name="a5c73f53b1e72244029bd9a08cd850d77"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>lidar_port_</b></td></tr>
+<tr class="separator:a5c73f53b1e72244029bd9a08cd850d77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0dc730a66ce69d88d86bac413f37d0df" id="r_a0dc730a66ce69d88d86bac413f37d0df"><td class="memItemLeft" align="right" valign="top"><a id="a0dc730a66ce69d88d86bac413f37d0df" name="a0dc730a66ce69d88d86bac413f37d0df"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>lidar_ip_</b></td></tr>
+<tr class="separator:a0dc730a66ce69d88d86bac413f37d0df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99247344822acfdab14b6c4294dbc699" id="r_a99247344822acfdab14b6c4294dbc699"><td class="memItemLeft" align="right" valign="top"><a id="a99247344822acfdab14b6c4294dbc699" name="a99247344822acfdab14b6c4294dbc699"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>port_</b></td></tr>
+<tr class="separator:a99247344822acfdab14b6c4294dbc699"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55eb774348e6ab8f3143a5e2b920a974" id="r_a55eb774348e6ab8f3143a5e2b920a974"><td class="memItemLeft" align="right" valign="top"><a id="a55eb774348e6ab8f3143a5e2b920a974" name="a55eb774348e6ab8f3143a5e2b920a974"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>baudrate_</b></td></tr>
+<tr class="separator:a55eb774348e6ab8f3143a5e2b920a974"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc7433cfa3720eb9b65f2b60a8689dd6" id="r_afc7433cfa3720eb9b65f2b60a8689dd6"><td class="memItemLeft" align="right" valign="top"><a id="afc7433cfa3720eb9b65f2b60a8689dd6" name="afc7433cfa3720eb9b65f2b60a8689dd6"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>cloud_scan_num_</b></td></tr>
+<tr class="separator:afc7433cfa3720eb9b65f2b60a8689dd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a250be24e5da6f426b5e0d834a89b1a7a" id="r_a250be24e5da6f426b5e0d834a89b1a7a"><td class="memItemLeft" align="right" valign="top"><a id="a250be24e5da6f426b5e0d834a89b1a7a" name="a250be24e5da6f426b5e0d834a89b1a7a"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>use_system_timestamp_</b></td></tr>
+<tr class="separator:a250be24e5da6f426b5e0d834a89b1a7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad04eda37d74d2a03dc976265e46baa82" id="r_ad04eda37d74d2a03dc976265e46baa82"><td class="memItemLeft" align="right" valign="top"><a id="ad04eda37d74d2a03dc976265e46baa82" name="ad04eda37d74d2a03dc976265e46baa82"></a>
+double&#160;</td><td class="memItemRight" valign="bottom"><b>range_min_</b></td></tr>
+<tr class="separator:ad04eda37d74d2a03dc976265e46baa82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06898410e17625008f6f934968c097b2" id="r_a06898410e17625008f6f934968c097b2"><td class="memItemLeft" align="right" valign="top"><a id="a06898410e17625008f6f934968c097b2" name="a06898410e17625008f6f934968c097b2"></a>
+double&#160;</td><td class="memItemRight" valign="bottom"><b>range_max_</b></td></tr>
+<tr class="separator:a06898410e17625008f6f934968c097b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae994b0ccab61b5bb50e37ae74668ee8c" id="r_ae994b0ccab61b5bb50e37ae74668ee8c"><td class="memItemLeft" align="right" valign="top"><a id="ae994b0ccab61b5bb50e37ae74668ee8c" name="ae994b0ccab61b5bb50e37ae74668ee8c"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>cloud_frame_</b></td></tr>
+<tr class="separator:ae994b0ccab61b5bb50e37ae74668ee8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69c9a1eb394f90b3e4d4b316197555f6" id="r_a69c9a1eb394f90b3e4d4b316197555f6"><td class="memItemLeft" align="right" valign="top"><a id="a69c9a1eb394f90b3e4d4b316197555f6" name="a69c9a1eb394f90b3e4d4b316197555f6"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>cloud_topic_</b></td></tr>
+<tr class="separator:a69c9a1eb394f90b3e4d4b316197555f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afce15e064d49191c75cd06f23b8fd379" id="r_afce15e064d49191c75cd06f23b8fd379"><td class="memItemLeft" align="right" valign="top"><a id="afce15e064d49191c75cd06f23b8fd379" name="afce15e064d49191c75cd06f23b8fd379"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>imu_frame_</b></td></tr>
+<tr class="separator:afce15e064d49191c75cd06f23b8fd379"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac742c114b63f9373e44f4b1180315f7f" id="r_ac742c114b63f9373e44f4b1180315f7f"><td class="memItemLeft" align="right" valign="top"><a id="ac742c114b63f9373e44f4b1180315f7f" name="ac742c114b63f9373e44f4b1180315f7f"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>imu_topic_</b></td></tr>
+<tr class="separator:ac742c114b63f9373e44f4b1180315f7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a0bff3fcd730e1116a7eb71950166d7" id="r_a0a0bff3fcd730e1116a7eb71950166d7"><td class="memItemLeft" align="right" valign="top"><a id="a0a0bff3fcd730e1116a7eb71950166d7" name="a0a0bff3fcd730e1116a7eb71950166d7"></a>
+pcl::PointCloud&lt; <a class="el" href="structPointType.html">PointType</a> &gt;::Ptr&#160;</td><td class="memItemRight" valign="bottom"><b>cloudOut_</b></td></tr>
+<tr class="separator:a0a0bff3fcd730e1116a7eb71950166d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/sensor_polling/lidar/include/<a class="el" href="unitree__lidar__ros2_8h_source.html">unitree_lidar_ros2.h</a></li>

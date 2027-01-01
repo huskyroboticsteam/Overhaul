@@ -6,7 +6,8 @@ var searchData=
   ['pinholecameramodel_3',['PinholeCameraModel',['../classimage__geometry_1_1cameramodels_1_1PinholeCameraModel.html',1,'image_geometry.cameramodels.PinholeCameraModel'],['../classimage__geometry_1_1PinholeCameraModel.html',1,'image_geometry::PinholeCameraModel']]],
   ['pinholetest_4',['PinholeTest',['../classPinholeTest.html',1,'']]],
   ['pointcloudunitree_5',['PointCloudUnitree',['../structunilidar__sdk2_1_1PointCloudUnitree.html',1,'unilidar_sdk2']]],
-  ['pointunitree_6',['PointUnitree',['../structunilidar__sdk2_1_1PointUnitree.html',1,'unilidar_sdk2']]],
-  ['pyallowthreads_7',['PyAllowThreads',['../classPyAllowThreads.html',1,'']]],
-  ['pyensuregil_8',['PyEnsureGIL',['../classPyEnsureGIL.html',1,'']]]
+  ['pointtype_6',['PointType',['../structPointType.html',1,'']]],
+  ['pointunitree_7',['PointUnitree',['../structunilidar__sdk2_1_1PointUnitree.html',1,'unilidar_sdk2']]],
+  ['pyallowthreads_8',['PyAllowThreads',['../classPyAllowThreads.html',1,'']]],
+  ['pyensuregil_9',['PyEnsureGIL',['../classPyEnsureGIL.html',1,'']]]
 ];
