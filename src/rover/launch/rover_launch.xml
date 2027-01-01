@@ -18,6 +18,12 @@
     <node pkg="can" exec="CANBoard" name="forearm">
         <param name="ID" value="forearm" />
     </node>
+      <node pkg="can" exec="CANBoard" name="wristLeft">
+        <param name="ID" value="wristLeft" />
+    </node>
+      <node pkg="can" exec="CANBoard" name="wristRight">
+        <param name="ID" value="wristRight" />
+    </node>
     <node pkg="can" exec="CANBoard" name="hand">
         <param name="ID" value="hand" />
     </node>

@@ -28,7 +28,9 @@ static const std::unordered_map<std::string, CANDevice_t> boardDeviceMap = {
 };
 
 static const std::unordered_map<CANDeviceUUID_t, float> deviceVelocityMap = {
-  {CAN_UUID_BLDC_BASE, 10.0f}
+  {CAN_UUID_BLDC_BASE, 10.0f},
+  {CAN_UUID_BLDC_WRIST_LEFT, -0.3f},
+  {CAN_UUID_BLDC_WRIST_RIGHT, 0.3f},
 };
 
 /**
