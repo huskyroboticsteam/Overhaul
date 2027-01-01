@@ -41,6 +41,10 @@ MissionControlBridge::MissionControlBridge() : Node("mc_node"), server_() {
     this->create_publisher<std_msgs::msg::Float32>("joint/wristPitch/power", QoS(KeepAll())));
   this->joint_pub_map_.try_emplace("wristRoll",
     this->create_publisher<std_msgs::msg::Float32>("joint/wristRoll/power", QoS(KeepAll())));
+  this->joint_pub_map_.try_emplace("swerve_bl",
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/swerve_bl/power", QoS(rclcpp::KeepAll())));
+  this->joint_pub_map_.try_emplace("drive_bl",
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/drive_bl/power", QoS(rclcpp::KeepAll())));
   
   // define protocols
   this->addProtocol("jointPowerRequest",
@@ -116,10 +120,10 @@ void MissionControlBridge::handleJointPowerRequest(const nlohmann::json& j) cons
   auto it = this->joint_pub_map_.find(frozen::string(joint));
   if (it != this->joint_pub_map_.end()) {
     mc::msg::JointPowerRequest msg;
-    std::string mode = j.value("mode", "velocity");
+    u_int8_t mode = j.value("mode", 0x1);
     double power = j.at("power");
     msg.power = power;
-    msg.mode = (mode == "position")
+    msg.mode = (mode == 0x2)
                ? mc::msg::JointPowerRequest::POSITION
                : mc::msg::JointPowerRequest::VELOCITY;
     
