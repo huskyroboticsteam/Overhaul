@@ -42,9 +42,9 @@ MissionControlBridge::MissionControlBridge() : Node("mc_node"), server_() {
   this->joint_pub_map_.try_emplace("wristRoll",
     this->create_publisher<std_msgs::msg::Float32>("joint/wristRoll/power", QoS(KeepAll())));
   this->joint_pub_map_.try_emplace("swerve_bl",
-    this->create_publisher<mc::msg::JointPowerRequest>("joint/swerve_bl/power", QoS(rclcpp::KeepAll())));
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/swerve_bl/position", QoS(rclcpp::KeepAll())));
   this->joint_pub_map_.try_emplace("drive_bl",
-    this->create_publisher<mc::msg::JointPowerRequest>("joint/drive_bl/power", QoS(rclcpp::KeepAll())));
+    this->create_publisher<mc::msg::JointPowerRequest>("joint/drive_bl/position", QoS(rclcpp::KeepAll())));
   
   // define protocols
   this->addProtocol("jointPowerRequest",
