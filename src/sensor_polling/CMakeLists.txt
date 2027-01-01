@@ -76,6 +76,7 @@ install(FILES lidar/rviz/view.rviz
 
 install(FILES lidar/launch/launch.py
   DESTINATION share/${PROJECT_NAME}/launch
+)
 install(TARGETS basic_cam
   DESTINATION lib/${PROJECT_NAME}
 )
