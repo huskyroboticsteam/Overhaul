@@ -22,6 +22,14 @@ find_package(pcl_conversions REQUIRED)
 find_package(PCL REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(Threads REQUIRED)
+find_package(cv_bridge REQUIRED)
+find_package(image_transport REQUIRED)
+
+if (BUILD_FOR_ROVER)
+  find_package(OpenCV 4.8	EXACT REQUIRED)
+else()
+  find_package(OpenCV REQUIRED)
+endif()
 
 set(UNITREE_SDK_DIR ${CMAKE_CURRENT_SOURCE_DIR}/lidar)
 file(GLOB UNITREE_SDK_LIB "${UNITREE_SDK_DIR}/lib/${CMAKE_SYSTEM_PROCESSOR}/*.a")
@@ -32,6 +40,10 @@ endif()
 
 add_executable(unitree_lidar
   lidar/publisher.cpp
+)
+
+add_executable(basic_cam
+  cameras/basic_cam/publisher.cpp
 )
 
 target_include_directories(unitree_lidar PRIVATE
@@ -51,6 +63,8 @@ target_link_libraries(unitree_lidar
   ${PCL_LIBRARIES}
   Threads::Threads)
 
+ament_target_dependencies(basic_cam rclcpp sensor_msgs cv_bridge image_transport OpenCV Threads)
+
 install(TARGETS unitree_lidar
   DESTINATION lib/${PROJECT_NAME}
 )
@@ -62,6 +76,8 @@ install(FILES lidar/rviz/view.rviz
 
 install(FILES lidar/launch/launch.py
   DESTINATION share/${PROJECT_NAME}/launch
+install(TARGETS basic_cam
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 if(BUILD_TESTING)
