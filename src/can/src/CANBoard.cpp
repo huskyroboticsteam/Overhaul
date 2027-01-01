@@ -107,20 +107,19 @@ void CANBoard::controllerPeriodicUpdate() {
   std::unique_lock lock(this->mutex_, std::defer_lock);
 
   if (lock.try_lock()) {
-
     if (this->curr_mode_ == 0x1) {
       this->setInputMode(BLDC_VELOCITY_CONTROL, BLDC_VEL_RAMP_INPUT);
-    } else if (this->curr_mode_ == 0x1) {
+      if (this->input_vel_ != 0.0f) {
+        this->setState(BLDC_AXIS_CLOSED_LOOP_CONTROL);
+
+        can::msg::CANPacket packet = createMotorVelocityPacket(
+          this->can_device_, this->input_vel_
+        );
+
+        this->can_pub_->publish(packet);
+      }
+    } else if (this->curr_mode_ == 0x2) {
       this->setInputMode(BLDC_POSITION_CONTROL, BLDC_VEL_RAMP_INPUT);
-    }
-    if (this->input_vel_ != 0.0f) {
-      this->setState(BLDC_AXIS_CLOSED_LOOP_CONTROL);
-
-      can::msg::CANPacket packet = createMotorVelocityPacket(
-        this->can_device_, this->input_vel_
-      );
-
-      this->can_pub_->publish(packet);
     }
   }
 }
