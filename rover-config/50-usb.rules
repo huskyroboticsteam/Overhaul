@@ -2,6 +2,7 @@
 
 SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", SYMLINK+="unitree_lidar"
 
+SUBSYSYTEM=="tty", ATTRS{idVendor}=="3162", ATTRS{idProduct}=="0053", SYMLINK+="ttyARDUPILOT"
 
 # IMU GPS
 
@@ -10,4 +11,3 @@ SUBSYSYTEM=="tty", ATTRS{idVendor}=="3162", ATTRS{idProduct}=="0053", SYMLINK+="
 # Camera 1
 
 SUBSYSYTEM=="video4linux", ATTRS{idVendor}=="3162", ATTRS{idProduct}=="0053", SYMLINK+="ttyARDUPILOT"
-
